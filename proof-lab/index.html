@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>証明ラボ v0.7</title><style>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><title>証明ラボ v0.8</title><style>
 :root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans',sans-serif;color:#172e3e;background:#eef4f6;--blue:#176785;--line:#cbdde4;--muted:#526977;--green:#16734e}*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #e7a431;outline-offset:2px}.wrap{max-width:760px;margin:auto;padding:14px 13px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}h1{font-size:25px;margin:0;letter-spacing:.04em}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.14em}.sub{font-size:12px;color:var(--muted)}.count{font-size:12px;font-weight:700;background:#dcebef;border-radius:20px;padding:8px 12px;white-space:nowrap}.nav{display:flex;gap:8px;align-items:center;margin-bottom:10px}.nav select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:#172e3e}.nav button,.secondary{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--blue);font-weight:650;white-space:nowrap}.nav button:disabled{opacity:.35}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px;box-shadow:0 2px 8px #183b4b08}h2{font-size:17px;margin:0 0 7px}.problem{font-size:15px;line-height:1.75;margin:5px 0}.goal{font-weight:750;color:#15536e;background:#e9f4f8;padding:9px 11px;border-radius:8px;margin:8px 0}.figure{max-width:370px;margin:0 auto}.figure svg{display:block;width:100%;height:auto;max-height:210px}.line{stroke:#294957;stroke-width:2.2;stroke-linecap:round;fill:none}.aux{stroke:#8ba3af;stroke-width:1.5;stroke-dasharray:5 4;fill:none}.tri1{fill:#d8effa;stroke:none}.tri2{fill:#fce8cb;stroke:none}.mark{stroke:#16738b;stroke-width:2.5;fill:none;stroke-linecap:round}.figure text{font-size:14px;fill:#172e3e;font-weight:650}.figure-note{font-size:11px;color:var(--muted);text-align:center}.proof{font-size:15px;line-height:2.25;overflow-wrap:anywhere}.proof p{margin:6px 0}.slot{scroll-margin-bottom:40vh;scroll-margin-top:20px;display:inline-block;vertical-align:middle;min-width:86px;min-height:35px;max-width:100%;padding:4px 8px;border:1.5px dashed #86a8b8;border-radius:8px;background:#f2f8fa;color:#567581;font-size:14px;line-height:1.45;white-space:normal;text-align:center;margin:2px 2px}.slot.filled{background:#e6f1fa;border-style:solid;color:#114f73;font-weight:650}.slot.active,.slot.over{outline:2px solid #176785;outline-offset:1px;background:#d3edf7}.slot.correct{border:1.5px solid #228359;background:#e7f6eb;color:#16613d}.slot.wrong{border:1.5px solid #b54444;background:#fff0ee;color:#a12f2f}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.primary{background:#176785;color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:750}.message{font-size:14px;line-height:1.65;margin-top:10px;color:#285165;white-space:pre-line}.message:empty{display:none}.pool{position:sticky;bottom:0;z-index:3;background:#f9fcfd;border:1px solid #bcd4df;border-radius:14px;padding:11px;box-shadow:0 -5px 22px #193a4e15;max-height:30vh;max-height:30dvh;display:flex;flex-direction:column;gap:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.pool h2{font-size:15px;margin:0}.pool-head{display:flex;align-items:center;justify-content:space-between;gap:5px}.pool-head span{font-size:11px;color:var(--muted)}.chips{display:flex;gap:6px;flex-wrap:wrap;overflow:auto;overscroll-behavior:contain;padding:3px 2px 5px}.chip{touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border:1px solid #9cbfce;border-radius:8px;color:#164f69;padding:7px 9px;font-size:13px;line-height:1.35;font-weight:650;text-align:left}.chip.selected{background:#176785;color:#fff;border-color:#176785}.dragging .chip{touch-action:none}.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-110%);background:#176785;color:#fff;border-radius:8px;padding:9px 13px;font-size:14px;max-width:80vw;box-shadow:0 5px 15px #0003}.tip{font-size:12px;color:var(--muted);margin:0;line-height:1.4}.reference{margin:15px 2px 0;font-size:13px;color:var(--muted);line-height:1.7}.reference summary{cursor:pointer;font-weight:650}.reference ul{padding-left:20px}.reference a{color:var(--blue)}.sol{border-left:3px solid var(--green);padding:8px 12px;background:#eef8f2;line-height:1.8;font-size:14px;white-space:pre-line;margin-top:10px}.sol[hidden]{display:none}@media(max-width:420px){.wrap{padding:10px 9px 20px}.panel{padding:12px}.slot{min-width:75px}.chip{font-size:12px;padding:7px}.figure svg{max-height:175px}.proof{font-size:14px}.pool{max-height:30dvh}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 /* v0.3: type cues and two practice levels */
@@ -75,7 +75,7 @@
 .toolbar #fullscreen{flex:none;white-space:nowrap}
 .screen-status{font-size:12px;line-height:1.4;color:var(--muted);flex:none;margin-bottom:5px}
 .screen-status:empty{display:none}
-html:fullscreen,html:-webkit-full-screen{background:#eef4f6}
+
 .wrap.viewport-mode{max-width:none;width:100%;padding-top:max(5px,env(safe-area-inset-top));padding-bottom:max(5px,env(safe-area-inset-bottom))}
 @media (min-width:768px) and (min-height:540px){
  .wrap .toolbar h1{font-size:19px}.toolbar .nav,.toolbar{margin-bottom:0}
@@ -97,7 +97,22 @@ html:fullscreen,html:-webkit-full-screen{background:#eef4f6}
 @media (min-width:768px) and (max-width:850px){
  .toolbar{gap:5px}.toolbar .nav button{width:25px}.toolbar .count{padding:5px;font-size:10px}.toolbar #level{max-width:120px}.toolbar select,.toolbar button{padding-left:5px;padding-right:5px}
 }
-</style></head><body><main class="wrap" id="app"><header class="toolbar" aria-label="操作メニュー"><h1>証明ラボ <span class="version">v0.7</span></h1><nav class="nav" aria-label="問題選択"><button id="prev" aria-label="前の問題">‹</button><select id="picker" aria-label="問題を選ぶ"></select><button id="next" aria-label="次の問題">›</button></nav><select id="level" aria-label="難易度を選ぶ"><option value="hard" selected>発展（空欄多）</option><option value="easy">基本（空欄少）</option></select><div id="count" class="count"></div><button id="fullscreen" class="secondary" type="button" aria-pressed="false" title="全画面表示">⛶ 全画面</button></header><div id="screenStatus" role="status" aria-live="polite" class="screen-status"></div><div class="appgrid"><section class="panel figure-panel"><h2 id="title"></h2><p id="problem" class="problem"></p><div id="goal" class="goal"></div><div class="figure" id="figure"></div></section><section class="panel proof-panel" id="proofPanel" aria-label="証明"><h2>証明 <span id="progress" class="sub"></span></h2><div class="legend" aria-label="空欄の種類"><span data-kind="reason">根拠・性質・条件</span><span data-kind="formula">式・数値・結論</span></div><div id="proof" class="proof"></div><div class="actions"><button class="primary" id="check">答え合わせ</button><button class="secondary" id="hint">ヒント</button><button class="secondary" id="erase" disabled>選択欄を消す</button><button class="secondary" id="reset">やり直す</button><button class="secondary" id="solution">解答例</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="model" class="sol" hidden></div></section><section class="pool pool-panel" aria-label="語群"><div class="pool-head"><h2>語群</h2><span>何度でも使用可 <button id="poolUp" class="secondary" style="padding:2px 7px" aria-label="語群を上にスクロール">↑</button> <button id="poolDown" class="secondary" style="padding:2px 7px" aria-label="語群を下にスクロール">↓</button></span></div><p class="tip">同じ色の空欄へドラッグ、またはタップ。入力済みの語句は空欄の外へドラッグすると消せます。</p><div id="inputStatus" class="input-status" role="status" aria-live="polite"></div><div id="chips" class="chips"></div></section></div><details class="reference"><summary>証明に使える性質・条件（復習）</summary><ul id="rules"></ul><p>学習範囲の参考：文部科学省の中学校学習指導要領（数学・第2学年）。本アプリの問題と図はオリジナルです。</p><p>オフラインで使用できます。学習状況はこの画面を開いている間だけ保持します。</p></details></main><script>
+
+/* v0.8: CSS-only maximized viewport; never enter native fullscreen */
+html.viewport-locked,body.viewport-locked{overflow:hidden;overscroll-behavior:none;height:100%;width:100%}
+.wrap.viewport-mode{position:fixed;inset:0;z-index:20;margin:0;max-width:none;width:100%;height:100vh;height:100dvh;min-height:0;overflow:auto;overscroll-behavior:none;background:#eef4f6;padding:max(5px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+.viewport-mode .proof-panel,.viewport-mode .chips,.viewport-mode .figure-panel{overscroll-behavior:contain}
+.viewport-mode .slot.filled,.viewport-mode .chip{touch-action:none}
+@media (min-width:768px) and (min-height:540px){
+ .wrap.viewport-mode{overflow:hidden;display:flex;flex-direction:column}
+ .viewport-mode .appgrid{flex:1;min-height:0;gap:6px}
+ .viewport-mode .toolbar{margin-bottom:6px}
+}
+@media(max-width:767px){
+ .viewport-mode .toolbar #fullscreen{font-size:11px;padding-inline:5px}
+ .toolbar #fullscreen{font-size:11px;padding-inline:5px}
+}
+</style></head><body><main class="wrap" id="app"><header class="toolbar" aria-label="操作メニュー"><h1>証明ラボ <span class="version">v0.8</span></h1><nav class="nav" aria-label="問題選択"><button id="prev" aria-label="前の問題">‹</button><select id="picker" aria-label="問題を選ぶ"></select><button id="next" aria-label="次の問題">›</button></nav><select id="level" aria-label="難易度を選ぶ"><option value="hard" selected>発展（空欄多）</option><option value="easy">基本（空欄少）</option></select><div id="count" class="count"></div><button id="fullscreen" class="secondary" type="button" aria-pressed="false" title="ブラウザ内の表示領域を最大化">⛶ 擬似全画面</button></header><div id="screenStatus" role="status" aria-live="polite" class="screen-status"></div><div class="appgrid"><section class="panel figure-panel"><h2 id="title"></h2><p id="problem" class="problem"></p><div id="goal" class="goal"></div><div class="figure" id="figure"></div></section><section class="panel proof-panel" id="proofPanel" aria-label="証明"><h2>証明 <span id="progress" class="sub"></span></h2><div class="legend" aria-label="空欄の種類"><span data-kind="reason">根拠・性質・条件</span><span data-kind="formula">式・数値・結論</span></div><div id="proof" class="proof"></div><div class="actions"><button class="primary" id="check">答え合わせ</button><button class="secondary" id="hint">ヒント</button><button class="secondary" id="erase" disabled>選択欄を消す</button><button class="secondary" id="reset">やり直す</button><button class="secondary" id="solution">解答例</button></div><div class="message" id="message" role="status" aria-live="polite"></div><div id="model" class="sol" hidden></div></section><section class="pool pool-panel" aria-label="語群"><div class="pool-head"><h2>語群</h2><span>何度でも使用可 <button id="poolUp" class="secondary" style="padding:2px 7px" aria-label="語群を上にスクロール">↑</button> <button id="poolDown" class="secondary" style="padding:2px 7px" aria-label="語群を下にスクロール">↓</button></span></div><p class="tip">同じ色の空欄へドラッグ、またはタップ。入力済みの語句は空欄の外へドラッグすると消せます。</p><div id="inputStatus" class="input-status" role="status" aria-live="polite"></div><div id="chips" class="chips"></div></section></div><details class="reference"><summary>証明に使える性質・条件（復習）</summary><ul id="rules"></ul><p>学習範囲の参考：文部科学省の中学校学習指導要領（数学・第2学年）。本アプリの問題と図はオリジナルです。</p><p>オフラインで使用できます。学習状況はこの画面を開いている間だけ保持します。</p></details></main><script>
 'use strict';
 const R={given:'仮定より',mid:'中点の定義より',vertical:'対頂角は等しいから',alternate:'平行線の錯角は等しいから',correspond:'平行線の同位角は等しいから',parallelA:'錯角が等しいので',parallelC:'同位角が等しいので',sum:'三角形の内角の和は180°だから',straight:'一直線の角は180°だから',sss:'3組の辺がそれぞれ等しい',sas:'2組の辺とその間の角がそれぞれ等しい',asa:'1組の辺とその両端の角がそれぞれ等しい',side:'合同な図形の対応する辺は等しいから',angle:'合同な図形の対応する角は等しいから',common:'共通な辺だから',bisector:'角の二等分線の定義より'};
 const list=(...v)=>v;const slot=(a,h)=>({a,h});const svg=(body)=>`<svg viewBox="0 0 340 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="問題の図形">${body}</svg>`;const labels=(pts)=>pts.map(([s,x,y])=>`<text x="${x}" y="${y}">${s}</text>`).join('');
@@ -140,43 +155,32 @@ function inputNotice(t){$('inputStatus').textContent=t}
 function put(i,v,from=null){const s=state();if(!applyPlacement(s,i,v,from)){inputNotice('色が違います。'+kindLabel(s.slots[i].a)+'の空欄には同じ色の語句を入れてください。');return false}selected=null;active=null;$('message').textContent='';$('model').hidden=true;inputNotice('');update();return true}
 function eraseSlot(i){if(!clearPlacement(state(),i))return false;selected=null;active=null;$('message').textContent='';$('model').hidden=true;inputNotice('');update();return true}
 $('erase').onclick=()=>{if(active!==null)eraseSlot(active)};
-let viewportMode=false,screenBusy=false;
-const nativeScreen=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+let viewportMode=false,previousScroll=0;
 function syncScreen(){
- const active=Boolean(nativeScreen())||viewportMode;
- $('app').classList.toggle('viewport-mode',viewportMode);
- $('fullscreen').textContent=active?'⛶ 解除':'⛶ 全画面';
- $('fullscreen').setAttribute('aria-pressed',String(active));
- $('fullscreen').title=active?'全画面表示を解除':'全画面表示';
+ const app=$('app'),btn=$('fullscreen');
+ app.classList.toggle('viewport-mode',viewportMode);
+ document.documentElement.classList.toggle('viewport-locked',viewportMode);
+ document.body.classList.toggle('viewport-locked',viewportMode);
+ btn.textContent=viewportMode?'⛶ 解除':'⛶ 擬似全画面';
+ btn.setAttribute('aria-pressed',String(viewportMode));
+ btn.title=viewportMode?'擬似全画面を解除':'ブラウザ内の表示領域を最大化';
 }
-function screenNotice(t){$('screenStatus').textContent=t}
-async function toggleScreen(){
- if(screenBusy)return;
- screenBusy=true;
- try{
-  if(viewportMode){viewportMode=false;screenNotice('');return}
-  if(nativeScreen()){
-   const exit=document.exitFullscreen||document.webkitExitFullscreen;
-   if(exit)await exit.call(document);
-   return;
-  }
-  const root=document.documentElement;
-  const enter=root.requestFullscreen||root.webkitRequestFullscreen;
-  if(enter){
-   try{await enter.call(root);if(nativeScreen()||document.webkitFullscreenElement)return}catch(e){}
-  }
-  viewportMode=true;
-  screenNotice('このブラウザでは全画面APIが使えないため、表示領域を最大化しました。ブラウザのバーは残る場合があります。');
- }catch(e){screenNotice('全画面表示を切り替えられませんでした。')}
- finally{screenBusy=false;syncScreen()}
+function toggleScreen(){
+ const app=$('app');
+ if(!viewportMode){
+  previousScroll=window.scrollY;
+  viewportMode=true;syncScreen();
+  if(!tabletLayout())app.scrollTop=previousScroll;
+ }else{
+  const scroll=tabletLayout()?previousScroll:app.scrollTop;
+  viewportMode=false;syncScreen();
+  window.scrollTo(0,scroll);
+ }
 }
 $('fullscreen').onclick=toggleScreen;
-function onScreenChange(){if(nativeScreen()){viewportMode=false;screenNotice('')}syncScreen()}
-document.addEventListener('fullscreenchange',onScreenChange);
-document.addEventListener('webkitfullscreenchange',onScreenChange);
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewportMode){viewportMode=false;screenNotice('');syncScreen()}});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewportMode&&!drag)toggleScreen()});
 syncScreen();
-function goto(n){if(n<0||n>=problems.length)return;idx=n;level='hard';render();window.scrollTo(0,0)}
+function goto(n){if(n<0||n>=problems.length)return;idx=n;level='hard';render();if(viewportMode)$('app').scrollTop=0;else window.scrollTo(0,0)}
 $('picker').replaceChildren(...problems.map((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${i+1}. ${p.title}`;return o}));$('picker').onchange=e=>goto(Number(e.target.value));$('level').onchange=e=>{level=e.target.value;render()};$('prev').onclick=()=>goto(idx-1);$('next').onclick=()=>goto(idx+1);
 $('check').onclick=()=>{const s=state();s.checked=true;const n=s.values.filter((v,i)=>v===s.slots[i].a).length;if(n===s.slots.length){s.cleared=true;$('message').textContent='全問正解！ この証明が完成しました。'+(idx<problems.length-1?' 次の問題にも挑戦しよう。':'')}else{$('message').textContent=`${s.slots.length}個中 ${n}個正解。×印の空欄を見直しましょう。必要ならヒントを使えます。`}update()};
 $('hint').onclick=()=>{const s=state();let i=active??s.values.findIndex((v,j)=>v!==s.slots[j].a);if(i<0){$('message').textContent='すべて正しく入っています。答え合わせをしましょう。';return}active=i;selected=null;update();$('message').textContent=`空欄 ${i+1} のヒント：${s.slots[i].h}`;document.querySelector(`.slot[data-i="${i}"]`).scrollIntoView({block:'nearest'})};$('reset').onclick=()=>{const s=state();s.values.fill(null);s.checked=false;render()};$('solution').onclick=()=>{const m=$('model');if(!m.hidden){m.hidden=true;return}m.textContent='【解答例】\n'+problems[idx].lines.map(l=>l.map(p=>typeof p==='string'?p:p.a).join('')).join('\n');m.hidden=false};
@@ -193,8 +197,8 @@ function scrollDrag(d){
     }
   }else{
     const poolTop=$('chips').getBoundingClientRect().top;
-    if(d.cy<65)window.scrollBy(0,-10);
-    else if(d.cy>poolTop-38&&d.cy<poolTop)window.scrollBy(0,10);
+    const delta=d.cy<65?-10:d.cy>poolTop-38&&d.cy<poolTop?10:0;
+    if(delta){if(viewportMode)$('app').scrollTop+=delta;else window.scrollBy(0,delta)}
   }
 }
 function autoScroll(){const d=drag;if(!d?.started)return;scrollDrag(d);paintDrag();d.raf=requestAnimationFrame(autoScroll)}
