@@ -1,7 +1,7 @@
 import {SESSION_KEY,checkPasscode,digest,validateManifest,verifyFile,allChecked,reviewReceipt} from './review-core.js';
 import {decodeJson,compareRelease,validateHistory,verifyArchive,rollbackRequest} from './history-core.js';
 const $=id=>document.getElementById(id);
-let gateVersion=SESSION_KEY,manifest=null,manifestDigest=null,checks={},reviewPath='',verified=false,loading=0,baselineOK=false,candidateBytes=null,compareToken=0,archiveToken=0;
+let gateVersion=SESSION_KEY,manifestUrl=null,manifest=null,manifestDigest=null,checks={},reviewPath='',verified=false,loading=0,baselineOK=false,candidateBytes=null,compareToken=0,archiveToken=0;
 const session={get(){try{return sessionStorage.getItem(gateVersion)==='ok'}catch{return false}},set(){try{sessionStorage.setItem(gateVersion,'ok')}catch{}},clear(){try{sessionStorage.removeItem(gateVersion)}catch{}}};
 function readChecks(){try{return JSON.parse(localStorage.getItem('proof-lab-preview:checks:'+manifest.releaseId+':'+manifestDigest)||'{}')}catch{return {}}}
 function saveChecks(){try{localStorage.setItem('proof-lab-preview:checks:'+manifest.releaseId+':'+manifestDigest,JSON.stringify(checks))}catch{}}
@@ -21,11 +21,11 @@ async function loadReview(){
   manifest=m;manifestDigest=h;candidateBytes=files;verified=true;reviewPath='./'+m.candidate.path+'/index.html';
   $('releaseTitle').textContent='確認版 '+m.appVersion;$('summary').textContent=m.summary;$('candidateVersion').textContent='v'+m.appVersion;$('releaseId').textContent=m.releaseId;$('prepared').textContent='準備日 '+m.preparedOn;$('baselineVersion').textContent='基準コミット '+m.baseline.commit.slice(0,7);
   $('integrity').textContent='候補ファイル照合 OK';$('integrity').classList.add('ok');$('error').hidden=true;$('reviewControls').hidden=false;
-  $('direct').href=reviewPath;$('app').src=reviewPath;$('hashes').textContent='確認版の識別値（SHA-256）\n'+h+'\n\n'+m.candidate.files.map(f=>f.name+'\n'+f.sha256).join('\n\n');checks=readChecks();drawChecks();device('auto');refreshComparison();loadHistory(token);
+  if(manifestUrl)URL.revokeObjectURL(manifestUrl);manifestUrl=URL.createObjectURL(new Blob([b],{type:'application/json'}));$('manifestDownload').href=manifestUrl;$('manifestDownload').download='proof-lab-manifest-'+m.releaseId+'.json';$('dataDownload').href='./'+m.candidate.path+'/problems.json';$('direct').href=reviewPath;$('app').src=reviewPath;$('hashes').textContent='確認版の識別値（SHA-256）\n'+h+'\n\n'+m.candidate.files.map(f=>f.name+'\n'+f.sha256).join('\n\n');checks=readChecks();drawChecks();device('auto');refreshComparison();loadHistory(token);
  }catch(e){if(token!==loading)return;$('reviewControls').hidden=true;$('error').hidden=false;$('error').textContent='確認版の読み込みに失敗しました。ページを再読み込みしてください。 '+e.message;$('integrity').textContent='検証失敗'}
 }
 function showReview(){$('gate').hidden=true;$('review').hidden=false;$('logout').hidden=false;$('code').value='';loadReview()}
-function lock(){loading++;compareToken++;archiveToken++;verified=false;baselineOK=false;candidateBytes=null;session.clear();$('app').removeAttribute('src');$('reviewControls').hidden=true;$('review').hidden=true;$('logout').hidden=true;$('gate').hidden=false;$('gateStatus').textContent='';$('code').value='';$('code').focus()}
+function lock(){if(manifestUrl){URL.revokeObjectURL(manifestUrl);manifestUrl=null;}loading++;compareToken++;archiveToken++;verified=false;baselineOK=false;candidateBytes=null;session.clear();$('app').removeAttribute('src');$('reviewControls').hidden=true;$('review').hidden=true;$('logout').hidden=true;$('gate').hidden=false;$('gateStatus').textContent='';$('code').value='';$('code').focus()}
 $('gateForm').addEventListener('submit',async e=>{e.preventDefault();$('unlock').disabled=true;try{if(await checkPasscode($('code').value)){session.set();showReview()}else{$('gateStatus').textContent='合言葉が違います。';$('code').select()}}catch{$('gateStatus').textContent='HTTPSで確認環境を開いてください。'}finally{$('unlock').disabled=false}});
 $('logout').onclick=lock;
 const sizes={pc:[1280,800],'ipad-landscape':[1024,768],'ipad-portrait':[768,1024],phone:[390,844]};
