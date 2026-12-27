@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "20261228-baseline-2c72255b",
+  "studioVersion": "0.20.1",
+  "appVersion": "0.10",
+  "preparedOn": "2026-12-28",
+  "summary": "公開中の生徒用アプリ v0.10・公開9問を変更せず複製した確認環境の初期版。",
+  "baseline": {
+    "commit": "2c72255bf56121116c7c44eb7f30b147cda25413",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 61435,
+        "sha256": "48fc1e44ea474ec890b9ed2f2d4e383fded5c6c2d10531436ca92b14125a76de",
+        "gitBlob": "7b5c4aac2818cf83f16193de17a352915792ae74"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 47408,
+        "sha256": "09de250959d5ec6268b03712af5cd79c56153efd3d7b30c7f87a30a8988ecf38",
+        "gitBlob": "de04ceb970a32e88edb2616ab9fe598118aafd53"
+      }
+    ]
+  },
+  "candidate": {
+    "path": "releases/20261228-baseline-2c72255b",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 61435,
+        "sha256": "48fc1e44ea474ec890b9ed2f2d4e383fded5c6c2d10531436ca92b14125a76de",
+        "gitBlob": "7b5c4aac2818cf83f16193de17a352915792ae74"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 47408,
+        "sha256": "09de250959d5ec6268b03712af5cd79c56153efd3d7b30c7f87a30a8988ecf38",
+        "gitBlob": "de04ceb970a32e88edb2616ab9fe598118aafd53"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "home",
+      "label": "トップページ・問題一覧・お知らせが正常"
+    },
+    {
+      "id": "figure",
+      "label": "図形・問題文・証明が正常に表示される"
+    },
+    {
+      "id": "difficulty",
+      "label": "基本・発展の切替と語群が正常"
+    },
+    {
+      "id": "operation",
+      "label": "タップ・ドラッグ・消去・ヒント・採点が正常"
+    },
+    {
+      "id": "devices",
+      "label": "PC・iPad等、授業で使う端末で確認した"
+    },
+    {
+      "id": "regression",
+      "label": "既存問題や授業で使う操作に問題がない"
+    }
+  ]
+}

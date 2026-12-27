@@ -1,0 +1,2 @@
+# Proof Lab preview release guard
+Default all Proof Lab changes to proof-lab-preview/releases/<new-release-id>/ and its manifest. Preserve the deployed proof-lab/index.html and proof-lab/problems.json, and the video app at repository root, unless the user explicitly requests production promotion or rollback for a verified release. A checklist or receipt alone is not permission to deploy. See RELEASE-POLICY.md. Do not put Studio HTML, private problems or personal data in this public repository.
