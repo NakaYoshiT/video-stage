@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "releaseId": "20261228-baseline-2c72255b",
+      "kind": "production-baseline",
+      "recordedOn": "2026-12-28",
+      "manifestSha256": "4e9bc756df976ed205c2dea7b1568d8e1cdb755f26ff48fc5d43af45b1d59f65",
+      "productionCommit": "2c72255bf56121116c7c44eb7f30b147cda25413"
+    }
+  ]
+}
