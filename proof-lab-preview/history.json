@@ -19,6 +19,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "8d135b0df81867a0dd3bbf7d2187db7657af024bb3f8f25fc2f2822ecd6eadbe"
+    },
+    {
+      "releaseId": "20261229-approved1229",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "eac9abc222ad15d606eb8ea784266cc65529c4cada25e1e545c53aee0ee29050"
     }
   ]
 }
