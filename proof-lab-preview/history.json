@@ -28,9 +28,12 @@
     },
     {
       "releaseId": "20261229-approved1229-2",
-      "kind": "candidate",
+      "kind": "promoted",
       "recordedOn": "2026-12-29",
-      "manifestSha256": "63cf4e099c2354bf78c4e26ecabc67ec552d22cdf8c799dc5927ccc85e2b3b8b"
+      "manifestSha256": "63cf4e099c2354bf78c4e26ecabc67ec552d22cdf8c799dc5927ccc85e2b3b8b",
+      "productionCommit": "2e9fb7792ef10ec1de9d994d6c7dc1fb9b419d57",
+      "previousProductionCommit": "d673b7f683ffbbeadebcd4f95785d3a09893c6f3",
+      "promotedOn": "2026-12-29"
     }
   ]
 }
