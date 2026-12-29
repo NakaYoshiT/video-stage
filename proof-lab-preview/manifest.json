@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "20261229-v021-figure-links",
+  "releaseId": "20261229-approved1229",
   "studioVersion": "0.21",
   "appVersion": "0.21",
   "preparedOn": "2026-12-29",
-  "summary": "修正済み9問を維持し、図形と証明の双方向連動・採点後の解禁・ヒント連動を追加した教員確認版。自動候補は教員確認対象。",
+  "summary": "12月29日承認済み問題データ反映（v0.21、9問）",
   "baseline": {
     "commit": "542578d632ed974a61b83a80962863c06a37b041",
     "files": [
@@ -23,19 +23,19 @@
     ]
   },
   "candidate": {
-    "path": "releases/20261229-v021-figure-links",
+    "path": "releases/20261229-approved1229",
     "files": [
       {
         "name": "index.html",
-        "bytes": 143683,
-        "sha256": "012f9df0c09358a3375821aacee94144c7ca0a97aac69c38580e392c3ace8967",
-        "gitBlob": "8913372945b74f2850657a9eae07757eee6e8c4f"
+        "bytes": 142870,
+        "sha256": "646b23b553bbc9c88b404a06bc053d474602dfce3b225177b973adb82bd3a307",
+        "gitBlob": "cc68ba82f2c70c2f3ab9d0d053e9a23b62cd352f"
       },
       {
         "name": "problems.json",
-        "bytes": 105520,
-        "sha256": "a089f3b056f7c36ab1fc5b597ac0bc72651712d9fd2c445c339d1573117f877e",
-        "gitBlob": "8b7982424c20f3f4150c4095f8b095692909001b"
+        "bytes": 105731,
+        "sha256": "cad1045f438f1c9fb67f17a925e6567183d2e76c10b73bc075229bf3e2d01406",
+        "gitBlob": "e1659d3ba6e1c9b5d78d248c18fcaea2e0e89079"
       }
     ]
   },
