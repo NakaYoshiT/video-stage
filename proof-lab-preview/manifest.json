@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "releaseId": "20261229-v0243-controls",
+  "releaseId": "20261229-v0244-figure-dialog",
   "studioVersion": "0.24",
-  "appVersion": "0.24.3",
+  "appVersion": "0.24.4",
   "preparedOn": "2026-12-29",
-  "summary": "不要な操作ボタンを撤去、復習は…に常設、証明→図の強調・同じ下線の再タップ解除を維持。拡大は変更しない。",
+  "summary": "図形全体の閲覧専用ポップアップと通常領域への自動フィット",
   "baseline": {
-    "commit": "b6a8b2d2a5ab95475fc2a165cad2965ab328341f",
+    "commit": "46988024d2789fc68855393ad4e0a403ed66d7ca",
     "files": [
       {
         "name": "index.html",
@@ -23,13 +23,13 @@
     ]
   },
   "candidate": {
-    "path": "releases/20261229-v0243-controls",
+    "path": "releases/20261229-v0244-figure-dialog",
     "files": [
       {
         "name": "index.html",
-        "bytes": 179386,
-        "sha256": "8880c20075610ff358c84a260e7092144749e058e6b50d0d6c1bba9f538ed2d7",
-        "gitBlob": "b7d638a7d23168199f9d0f861ded42710e2c4769"
+        "bytes": 178889,
+        "sha256": "3395b520589145cb80fd6e603e09d980178ca75ba73522343c4a723c71bb1a7b",
+        "gitBlob": "92c75080a16d3cba82434eebdfdc944efc9e3fe4"
       },
       {
         "name": "problems.json",
@@ -79,6 +79,10 @@
     {
       "id": "controls243",
       "label": "不要ボタンなし、復習は…から利用でき、図形は常時表示される"
+    },
+    {
+      "id": "figure244",
+      "label": "図形全体の拡大・閉じる操作・強調と学習状態維持・分割追従を実機確認"
     }
   ]
 }

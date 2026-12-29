@@ -58,6 +58,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "c2ba6aa7af1bdde9b1fff5cf4417b3b3599bb0859e6a5933da7e9f25ddbe5a29"
+    },
+    {
+      "releaseId": "20261229-v0244-figure-dialog",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "403ff561d4a467e77c50f829b15e296b8b81dec153d46370e0d6556deb18aa8f"
     }
   ]
 }
