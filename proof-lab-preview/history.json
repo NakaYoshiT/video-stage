@@ -52,6 +52,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "4520cd6aedbdacfd43abbfb637ece0386fe10452fb0e2c4deb4c6ae033a13961"
+    },
+    {
+      "releaseId": "20261229-v0243-controls",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "c2ba6aa7af1bdde9b1fff5cf4417b3b3599bb0859e6a5933da7e9f25ddbe5a29"
     }
   ]
 }

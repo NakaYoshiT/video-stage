@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "20261229-v0243-controls",
+  "studioVersion": "0.24",
+  "appVersion": "0.24.3",
+  "preparedOn": "2026-12-29",
+  "summary": "不要な操作ボタンを撤去、復習は…に常設、証明→図の強調・同じ下線の再タップ解除を維持。拡大は変更しない。",
+  "baseline": {
+    "commit": "b6a8b2d2a5ab95475fc2a165cad2965ab328341f",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 151291,
+        "sha256": "fca324616dd4b9c54912118d09ef8d1cfd57e29c0cfa962b1aa311b57faf4975",
+        "gitBlob": "3dd4aeb9d1068eaddf08f7265b22ca859e0b037c"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "candidate": {
+    "path": "releases/20261229-v0243-controls",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 179386,
+        "sha256": "8880c20075610ff358c84a260e7092144749e058e6b50d0d6c1bba9f538ed2d7",
+        "gitBlob": "b7d638a7d23168199f9d0f861ded42710e2c4769"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "home",
+      "label": "トップページ・問題一覧・お知らせが正常"
+    },
+    {
+      "id": "figure",
+      "label": "図形・問題文・証明が正常に表示される"
+    },
+    {
+      "id": "difficulty",
+      "label": "基本・発展の切替と語群が正常"
+    },
+    {
+      "id": "operation",
+      "label": "タップ・ドラッグ・消去・ヒント・採点が正常"
+    },
+    {
+      "id": "devices",
+      "label": "PC・iPad等、授業で使う端末で確認した"
+    },
+    {
+      "id": "regression",
+      "label": "既存問題や授業で使う操作に問題がない"
+    },
+    {
+      "id": "linkage",
+      "label": "未採点・誤答は強調されず、正答後・ヒント・下線再タップ解除が正常"
+    },
+    {
+      "id": "responsive241",
+      "label": "iPad縦横・スマホで1画面優先、分割ドラッグ・保存復元・固定ボタン・タップとドラッグ・自動移動・取消・図形拡大を実機確認した"
+    },
+    {
+      "id": "bankWrap242",
+      "label": "語群の左右幅を変えると根拠・式が文字幅で自然に再整列し、長い語句もはみ出さない"
+    },
+    {
+      "id": "controls243",
+      "label": "不要ボタンなし、復習は…から利用でき、図形は常時表示される"
+    }
+  ]
+}

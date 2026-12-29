@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "releaseId": "20261229-v0242-bank-wrap",
+  "releaseId": "20261229-v0243-controls",
   "studioVersion": "0.24",
-  "appVersion": "0.24.2",
+  "appVersion": "0.24.3",
   "preparedOn": "2026-12-29",
-  "summary": "語群の固定1行指定を廃止し、根拠・式とも文字幅に応じて自動折り返し。公開10問は変更なし。",
+  "summary": "不要な操作ボタンを撤去、復習は…に常設、証明→図の強調・同じ下線の再タップ解除を維持。拡大は変更しない。",
   "baseline": {
-    "commit": "7f0b9b25df68cf2bc316ec2bb87a0679847621b1",
+    "commit": "b6a8b2d2a5ab95475fc2a165cad2965ab328341f",
     "files": [
       {
         "name": "index.html",
@@ -23,13 +23,13 @@
     ]
   },
   "candidate": {
-    "path": "releases/20261229-v0242-bank-wrap",
+    "path": "releases/20261229-v0243-controls",
     "files": [
       {
         "name": "index.html",
-        "bytes": 182116,
-        "sha256": "146907c4b1697cf2dc94090d26b7ec3334cdc219d698b083e449e074869813c1",
-        "gitBlob": "ff199ba42d9b5dd53e5f30010ef33053068af396"
+        "bytes": 179386,
+        "sha256": "8880c20075610ff358c84a260e7092144749e058e6b50d0d6c1bba9f538ed2d7",
+        "gitBlob": "b7d638a7d23168199f9d0f861ded42710e2c4769"
       },
       {
         "name": "problems.json",
@@ -66,7 +66,7 @@
     },
     {
       "id": "linkage",
-      "label": "未採点・誤答は強調されず、正答後・ヒント・図から探す機能が正常"
+      "label": "未採点・誤答は強調されず、正答後・ヒント・下線再タップ解除が正常"
     },
     {
       "id": "responsive241",
@@ -75,6 +75,10 @@
     {
       "id": "bankWrap242",
       "label": "語群の左右幅を変えると根拠・式が文字幅で自然に再整列し、長い語句もはみ出さない"
+    },
+    {
+      "id": "controls243",
+      "label": "不要ボタンなし、復習は…から利用でき、図形は常時表示される"
     }
   ]
 }
