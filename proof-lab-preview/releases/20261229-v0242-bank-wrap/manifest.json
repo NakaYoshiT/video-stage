@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "20261229-v0242-bank-wrap",
+  "studioVersion": "0.24",
+  "appVersion": "0.24.2",
+  "preparedOn": "2026-12-29",
+  "summary": "語群の固定1行指定を廃止し、根拠・式とも文字幅に応じて自動折り返し。公開10問は変更なし。",
+  "baseline": {
+    "commit": "7f0b9b25df68cf2bc316ec2bb87a0679847621b1",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 151291,
+        "sha256": "fca324616dd4b9c54912118d09ef8d1cfd57e29c0cfa962b1aa311b57faf4975",
+        "gitBlob": "3dd4aeb9d1068eaddf08f7265b22ca859e0b037c"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "candidate": {
+    "path": "releases/20261229-v0242-bank-wrap",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 182116,
+        "sha256": "146907c4b1697cf2dc94090d26b7ec3334cdc219d698b083e449e074869813c1",
+        "gitBlob": "ff199ba42d9b5dd53e5f30010ef33053068af396"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "home",
+      "label": "トップページ・問題一覧・お知らせが正常"
+    },
+    {
+      "id": "figure",
+      "label": "図形・問題文・証明が正常に表示される"
+    },
+    {
+      "id": "difficulty",
+      "label": "基本・発展の切替と語群が正常"
+    },
+    {
+      "id": "operation",
+      "label": "タップ・ドラッグ・消去・ヒント・採点が正常"
+    },
+    {
+      "id": "devices",
+      "label": "PC・iPad等、授業で使う端末で確認した"
+    },
+    {
+      "id": "regression",
+      "label": "既存問題や授業で使う操作に問題がない"
+    },
+    {
+      "id": "linkage",
+      "label": "未採点・誤答は強調されず、正答後・ヒント・図から探す機能が正常"
+    },
+    {
+      "id": "responsive241",
+      "label": "iPad縦横・スマホで1画面優先、分割ドラッグ・保存復元・固定ボタン・タップとドラッグ・自動移動・取消・図形拡大を実機確認した"
+    },
+    {
+      "id": "bankWrap242",
+      "label": "語群の左右幅を変えると根拠・式が文字幅で自然に再整列し、長い語句もはみ出さない"
+    }
+  ]
+}

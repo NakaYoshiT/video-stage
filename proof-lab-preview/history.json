@@ -46,6 +46,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "487e3acd8577f46aaab7f66b04741f05f9ad9456493937093d21a21a06e05a80"
+    },
+    {
+      "releaseId": "20261229-v0242-bank-wrap",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "4520cd6aedbdacfd43abbfb637ece0386fe10452fb0e2c4deb4c6ae033a13961"
     }
   ]
 }
