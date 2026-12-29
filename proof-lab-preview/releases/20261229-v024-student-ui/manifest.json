@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "20261229-v024-student-ui",
+  "studioVersion": "0.24",
+  "appVersion": "0.24",
+  "preparedOn": "2026-12-29",
+  "summary": "生徒用画面・iPad縦横・スマホ・語群選択・操作切替・双方向連動改善。公開10問のJSONは現行本番と同一。",
+  "baseline": {
+    "commit": "bebdbbbe1fd7f3f812b6e0c7ee063326d9aa427d",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 151291,
+        "sha256": "fca324616dd4b9c54912118d09ef8d1cfd57e29c0cfa962b1aa311b57faf4975",
+        "gitBlob": "3dd4aeb9d1068eaddf08f7265b22ca859e0b037c"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "candidate": {
+    "path": "releases/20261229-v024-student-ui",
+    "files": [
+      {
+        "name": "index.html",
+        "bytes": 159748,
+        "sha256": "d7404ce2b1a3e9a5d12a61c6d7c16f6f3a44d619db2772f2df7f8ef2fba9f41b",
+        "gitBlob": "198a7f972f0787436127bb655dca5e7f42ed7084"
+      },
+      {
+        "name": "problems.json",
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "home",
+      "label": "トップページ・問題一覧・お知らせが正常"
+    },
+    {
+      "id": "figure",
+      "label": "図形・問題文・証明が正常に表示される"
+    },
+    {
+      "id": "difficulty",
+      "label": "基本・発展の切替と語群が正常"
+    },
+    {
+      "id": "operation",
+      "label": "タップ・ドラッグ・消去・ヒント・採点が正常"
+    },
+    {
+      "id": "devices",
+      "label": "PC・iPad等、授業で使う端末で確認した"
+    },
+    {
+      "id": "regression",
+      "label": "既存問題や授業で使う操作に問題がない"
+    },
+    {
+      "id": "linkage",
+      "label": "未採点・誤答は強調されず、正答後・ヒント・図から探す機能が正常"
+    },
+    {
+      "id": "responsive24",
+      "label": "iPadの縦横・スマホで画面配分、タップとドラッグの切替、語群フィルタ、図の表示切替が正常"
+    }
+  ]
+}

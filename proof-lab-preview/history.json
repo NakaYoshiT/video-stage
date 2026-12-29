@@ -34,6 +34,12 @@
       "productionCommit": "2e9fb7792ef10ec1de9d994d6c7dc1fb9b419d57",
       "previousProductionCommit": "d673b7f683ffbbeadebcd4f95785d3a09893c6f3",
       "promotedOn": "2026-12-29"
+    },
+    {
+      "releaseId": "20261229-v024-student-ui",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "e5fe022dd94c0fed63bfd1766ac2c29c7f3c48dcdc97cf977abdfba74197afd8"
     }
   ]
 }
