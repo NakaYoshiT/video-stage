@@ -40,6 +40,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "e5fe022dd94c0fed63bfd1766ac2c29c7f3c48dcdc97cf977abdfba74197afd8"
+    },
+    {
+      "releaseId": "20261229-v0241-student-ui",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "487e3acd8577f46aaab7f66b04741f05f9ad9456493937093d21a21a06e05a80"
     }
   ]
 }

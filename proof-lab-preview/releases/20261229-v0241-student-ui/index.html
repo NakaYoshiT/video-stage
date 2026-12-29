@@ -1,0 +1,4666 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>証明ラボ v0.24.1</title><style>
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans',sans-serif;color:#172e3e;background:#eef4f6;--blue:#176785;--line:#cbdde4;--muted:#526977;--green:#16734e}*{box-sizing:border-box}body{margin:0}button,select{font:inherit}button{cursor:pointer;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #e7a431;outline-offset:2px}.wrap{max-width:760px;margin:auto;padding:14px 13px 26px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}h1{font-size:25px;margin:0;letter-spacing:.04em}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:.14em}.sub{font-size:12px;color:var(--muted)}.count{font-size:12px;font-weight:700;background:#dcebef;border-radius:20px;padding:8px 12px;white-space:nowrap}.nav{display:flex;gap:8px;align-items:center;margin-bottom:10px}.nav select{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px;background:white;color:#172e3e}.nav button,.secondary{background:white;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--blue);font-weight:650;white-space:nowrap}.nav button:disabled{opacity:.35}.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:10px;box-shadow:0 2px 8px #183b4b08}h2{font-size:17px;margin:0 0 7px}.problem{font-size:15px;line-height:1.75;margin:5px 0}.goal{font-weight:750;color:#15536e;background:#e9f4f8;padding:9px 11px;border-radius:8px;margin:8px 0}.figure{max-width:370px;margin:0 auto}.figure svg{display:block;width:100%;height:auto;max-height:210px}.line{stroke:#294957;stroke-width:2.2;stroke-linecap:round;fill:none}.aux{stroke:#8ba3af;stroke-width:1.5;stroke-dasharray:5 4;fill:none}.tri1{fill:#d8effa;stroke:none}.tri2{fill:#fce8cb;stroke:none}.mark{stroke:#16738b;stroke-width:2.5;fill:none;stroke-linecap:round}.figure text{font-size:14px;fill:#172e3e;font-weight:650}.figure-note{font-size:11px;color:var(--muted);text-align:center}.proof{font-size:15px;line-height:2.25;overflow-wrap:anywhere}.proof p{margin:6px 0}.slot{scroll-margin-bottom:40vh;scroll-margin-top:20px;display:inline-block;vertical-align:middle;min-width:86px;min-height:35px;max-width:100%;padding:4px 8px;border:1.5px dashed #86a8b8;border-radius:8px;background:#f2f8fa;color:#567581;font-size:14px;line-height:1.45;white-space:normal;text-align:center;margin:2px 2px}.slot.filled{background:#e6f1fa;border-style:solid;color:#114f73;font-weight:650}.slot.active,.slot.over{outline:2px solid #176785;outline-offset:1px;background:#d3edf7}.slot.correct{border:1.5px solid #228359;background:#e7f6eb;color:#16613d}.slot.wrong{border:1.5px solid #b54444;background:#fff0ee;color:#a12f2f}.actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.primary{background:#176785;color:white;border:0;border-radius:9px;padding:10px 15px;font-weight:750}.message{font-size:14px;line-height:1.65;margin-top:10px;color:#285165;white-space:pre-line}.message:empty{display:none}.pool{position:sticky;bottom:0;z-index:3;background:#f9fcfd;border:1px solid #bcd4df;border-radius:14px;padding:11px;box-shadow:0 -5px 22px #193a4e15;max-height:30vh;max-height:30dvh;display:flex;flex-direction:column;gap:6px;padding-bottom:max(10px,env(safe-area-inset-bottom))}.pool h2{font-size:15px;margin:0}.pool-head{display:flex;align-items:center;justify-content:space-between;gap:5px}.pool-head span{font-size:11px;color:var(--muted)}.chips{display:flex;gap:6px;flex-wrap:wrap;overflow:auto;overscroll-behavior:contain;padding:3px 2px 5px}.chip{touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;border:1px solid #9cbfce;border-radius:8px;color:#164f69;padding:7px 9px;font-size:13px;line-height:1.35;font-weight:650;text-align:left}.chip.selected{background:#176785;color:#fff;border-color:#176785}.dragging .chip{touch-action:none}.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-110%);background:#176785;color:#fff;border-radius:8px;padding:9px 13px;font-size:14px;max-width:80vw;box-shadow:0 5px 15px #0003}.tip{font-size:12px;color:var(--muted);margin:0;line-height:1.4}.reference{margin:15px 2px 0;font-size:13px;color:var(--muted);line-height:1.7}.reference summary{cursor:pointer;font-weight:650}.reference ul{padding-left:20px}.reference a{color:var(--blue)}.sol{border-left:3px solid var(--green);padding:8px 12px;background:#eef8f2;line-height:1.8;font-size:14px;white-space:pre-line;margin-top:10px}.sol[hidden]{display:none}@media(max-width:420px){.wrap{padding:10px 9px 20px}.panel{padding:12px}.slot{min-width:75px}.chip{font-size:12px;padding:7px}.figure svg{max-height:175px}.proof{font-size:14px}.pool{max-height:30dvh}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* v0.3: type cues and two practice levels */
+.levelbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.levelbar label{font-size:14px;font-weight:700}.levelbar select{flex:1;min-width:140px;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#172e3e}.legend{display:flex;gap:8px;flex-wrap:wrap;font-size:12px;margin:4px 0 9px}.legend span{border:1px solid var(--type-border);border-radius:6px;padding:3px 8px;background:var(--type-bg);color:var(--type-ink);font-weight:700}
+[data-kind="reason"]{--type-bg:#fff0d8;--type-ink:#81450c;--type-border:#b87925}
+[data-kind="formula"]{--type-bg:#e4f2ff;--type-ink:#15588a;--type-border:#4384b7}
+.slot[data-kind],.chip[data-kind],.ghost[data-kind]{background:var(--type-bg);color:var(--type-ink);border-color:var(--type-border)}
+.slot.filled[data-kind]{border-style:solid}.slot.active[data-kind],.slot.over[data-kind]{outline:3px solid var(--type-border);outline-offset:2px}
+.chip.selected[data-kind]{background:var(--type-ink);color:white;border-color:var(--type-ink)}
+.slot.correct[data-kind]{box-shadow:inset 0 -3px #228359;border-style:solid}.slot.wrong[data-kind]{box-shadow:inset 0 -3px #b54444;outline:2px solid #b54444;outline-offset:0}
+.slot.correct::after{content:" ✓";color:#16734e;font-weight:800}.slot.wrong::after{content:" ×";color:#a12f2f;font-weight:800}
+.chip[data-kind]::before{content:attr(data-label);font-size:10px;display:block;opacity:.85;line-height:1.1;margin-bottom:3px}.pool .tip{font-size:11px}
+
+/* v0.5: simultaneous diagram, word bank and proof on tablets */
+.appgrid{display:contents}
+.layout-note{display:none}
+@media (min-width:768px) and (min-height:540px){
+  .wrap{max-width:1600px;height:100vh;height:100dvh;min-height:540px;display:flex;flex-direction:column;padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+  header{flex:none;margin-bottom:8px} .nav,.levelbar{flex:none;margin-bottom:8px}
+  .appgrid{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0, 40fr) minmax(0, 60fr);grid-template-rows:auto minmax(0,1fr);grid-template-areas:"figure proof" "pool proof";gap:10px;align-items:stretch}
+  .appgrid>.panel,.appgrid>.pool{min-width:0;min-height:0;margin:0}
+  .figure-panel{grid-area:figure;padding:11px 13px;max-height:48vh;max-height:48dvh;overflow:auto;overscroll-behavior:contain}
+  .figure{max-width:100%}.figure svg{max-height:clamp(112px,24vh,255px);max-height:clamp(112px,24dvh,255px)}
+  .problem{font-size:14px;line-height:1.6}.goal{margin:5px 0;padding:7px 9px}.figure-note{line-height:1.35}
+  .proof-panel{grid-area:proof;overflow:auto;overscroll-behavior:contain;padding:15px 17px;scrollbar-gutter:stable}
+  .proof{font-size:clamp(15px,1.6vw,19px);line-height:2.3}.proof p{margin:8px 0}.slot{min-height:40px;min-width:85px;font-size:clamp(14px,1.45vw,17px);scroll-margin:12px}
+  .pool-panel{grid-area:pool;position:relative;bottom:auto;max-height:none;overflow:hidden;z-index:1;box-shadow:0 2px 8px #183b4b08;padding:10px}
+  .chips{flex:1;min-height:0;align-content:flex-start;align-items:flex-start;overflow-y:auto;overflow-x:hidden;scrollbar-gutter:stable}
+  .chip{max-width:100%;font-size:14px;min-height:40px;overflow-wrap:anywhere}
+  .pool-head{flex-wrap:wrap}.pool-head span{display:flex;align-items:center;gap:4px}
+  .pool-head button{min-height:32px;min-width:36px}
+  .reference{flex:none;margin:5px 2px 0;max-height:22vh;overflow:auto}
+  .layout-note{display:inline}
+}
+@media (min-width:768px) and (min-height:540px) and (max-height:720px){
+  .wrap header .sub{font-size:11px}.wrap h1{font-size:22px}
+  .nav select,.nav button,.levelbar{padding-top:6px;padding-bottom:6px}
+  .levelbar select{padding:5px 8px}
+  .figure-panel{max-height:40vh;max-height:40dvh;padding:8px 11px}
+  .figure svg{max-height:19vh;max-height:19dvh}
+  .proof-panel{padding:10px 13px}
+}
+
+/* v0.6: compact workspace, ordered word bank and typed placement */
+.slot.filled{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.slot.drag-source{opacity:.45}
+.slot.over-invalid{outline:2px solid #b54444!important;outline-offset:2px;cursor:not-allowed}
+.chip:disabled{opacity:.4;cursor:not-allowed}
+.input-status{font-size:12px;line-height:1.4;color:#a12f2f;overflow-wrap:anywhere}
+.input-status:empty{display:none}
+.chips{display:block;min-height:0}
+.word-group{margin:2px 0 8px;min-width:0}
+.word-group:last-child{margin-bottom:0}
+.word-group-title{font-size:12px;font-weight:750;color:var(--type-ink);border-left:3px solid var(--type-border);padding:2px 6px;margin:0 0 5px}
+.word-group-items{display:flex;flex-wrap:wrap;gap:5px;align-items:flex-start}
+.chip[data-kind]::before{display:none}
+.word-group-items .chip{max-width:100%;min-height:32px;padding:6px 8px;overflow-wrap:anywhere}
+#erase:disabled{opacity:.4;cursor:not-allowed}
+@media (min-width:768px) and (min-height:540px){
+    .word-group-items .chip{min-height:36px;font-size:14px}
+ }
+
+/* Compact learning toolbar */
+.toolbar{display:flex;align-items:center;justify-content:flex-start;gap:7px;min-width:0;flex:none;margin:0 0 8px}
+.toolbar h1{font-size:19px;line-height:1.2;white-space:nowrap;letter-spacing:0;flex:none;margin:0}
+.toolbar .version{font-size:11px;color:var(--muted);font-weight:600}
+.toolbar .nav{flex:1;min-width:0;gap:4px;margin:0}
+.toolbar select,.toolbar button{height:36px;min-height:36px;box-sizing:border-box;font-size:13px;padding:5px 8px;line-height:1.2}
+.toolbar .nav select{flex:1;width:0;min-width:0;text-overflow:ellipsis}
+.toolbar .nav button{flex:none;width:30px;padding:3px;font-size:19px}
+.toolbar #level{flex:none;border:1px solid var(--line);border-radius:9px;background:#fff;color:#172e3e;max-width:145px}
+.toolbar .count{font-size:11px;padding:6px 7px;flex:none}
+
+
+
+
+@media (min-width:768px) and (min-height:540px){
+ .wrap .toolbar h1{font-size:19px}.toolbar .nav,.toolbar{margin-bottom:0}
+ .wrap .toolbar{margin-bottom:8px}.toolbar #level{max-width:136px}
+}
+@media (max-width:767px){
+ .toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px}
+ .toolbar h1{grid-row:1;grid-column:1}
+ .toolbar .count{grid-row:1;grid-column:2}
+ 
+ .toolbar .nav{grid-row:2;grid-column:1 / 3}
+ .toolbar #level{grid-row:2;grid-column:3;max-width:100%;width:100%;min-width:0}
+ .toolbar h1{font-size:18px}.toolbar select,.toolbar button{font-size:12px}
+}
+@media (min-width:768px) and (max-width:850px){
+ .toolbar{gap:5px}.toolbar .nav button{width:25px}.toolbar .count{padding:5px;font-size:10px}.toolbar #level{max-width:120px}.toolbar select,.toolbar button{padding-left:5px;padding-right:5px}
+}
+
+[hidden]{display:none!important}.home{max-width:1000px;margin:0 auto;padding:24px 18px 40px}.home-head{margin-bottom:22px}.home-head h1{font-size:28px}.home-head h1 span{font-size:13px;color:var(--muted)}.home .panel{padding:18px}.home #problemList{margin-top:24px}.home h2{font-size:19px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.problem-card{width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;color:#172e3e;display:grid;gap:8px;min-height:116px}.problem-card:hover{border-color:var(--blue);background:#f8fcff}.problem-card strong{font-size:16px}.problem-card small,.notice-date{color:var(--muted);font-size:12px}.problem-card .card-goal{font-size:14px;color:var(--blue)}.notice-item{padding:10px 0;border-bottom:1px solid var(--line)}.notice-item:last-child{border:0}.notice-item p{margin:5px 0;font-size:14px;line-height:1.65}.notice-head{display:flex;justify-content:space-between;align-items:center}.toolbar #homeBtn{flex:none}.toolbar #homeBtn{grid-row:1;grid-column:3}@media(max-width:767px){.home{padding:16px 12px}.home-head h1{font-size:23px}} 
+.proof-link-available:not(.slot){text-decoration:underline dotted #087e9e;text-underline-offset:4px;cursor:pointer}.proof-link-selected{outline:2px solid #087e9e!important;outline-offset:2px;background:#e2f8fc!important;border-radius:3px}.link22-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:4px}.link22-controls[hidden]{display:none}.link22-controls button{font-size:12px;padding:5px 8px}.link22-controls button[aria-pressed=true]{background:#d5f3f9;color:#075366}#link22Status{font-size:11px;color:#435c6b}/* v0.24: responsive working area; no fullscreen API. */
+.workspace-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 7px;flex:none;font-size:12px}
+.workspace-tools button,.workspace-tools select,.bank-filter button{min-height:36px;font-size:12px;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--blue)}
+.workspace-tools button[aria-pressed=true],.bank-filter button[aria-pressed=true]{background:#176785;color:white}
+.bank-filter{display:flex;gap:4px;flex-wrap:wrap;align-items:center}.bank-filter button{flex:1;white-space:nowrap}.bank-filter button[data-filter=reason]{border-color:#b87925}.bank-filter button[data-filter=formula]{border-color:#4384b7}
+.pool .tip{line-height:1.3}.pool-head span{white-space:nowrap}.chips{overscroll-behavior:contain;touch-action:pan-y}.tap-mode .chip,.tap-mode .slot.filled{touch-action:pan-y;cursor:pointer}
+.slot.compatible{outline:2px dashed var(--type-border);outline-offset:1px}.slot.incompatible:not(.filled){opacity:.6}
+.proof-link-available.slot:not(.active){text-decoration:underline dotted #087e9e;text-underline-offset:4px}
+.link22-controls{margin:4px 0;gap:4px}.link22-controls button{min-height:36px}#link22Status{flex:1;min-width:100px}
+#selection24{font-size:12px;color:var(--blue);font-weight:650;white-space:normal}
+.proof-panel .actions{position:sticky;top:0;z-index:2;background:white;padding:5px 0 7px;margin:0;border-bottom:1px solid var(--line)}
+.proof-panel .actions button{font-size:12px;min-height:40px;padding:5px 9px}.proof-panel .message{position:sticky;top:0;background:#f5fafc;z-index:1;padding:6px 8px;border-radius:7px;margin:4px 0}
+.proof-panel .message:empty{display:none}.slot{scroll-margin:100px 0 12px}.word-group-items .chip{min-height:40px}
+.figure-panel,.proof-panel,.chips{overscroll-behavior:contain}.figure-panel{min-width:0;overflow:auto}.figure svg{width:100%;height:auto;display:block}
+@media(min-width:768px) and (min-height:540px){
+ .wrap{--left24:40%;padding-top:max(8px,env(safe-area-inset-top));max-width:1600px}
+ .appgrid{grid-template-columns:minmax(0,var(--left24)) minmax(0,1fr);grid-template-rows:minmax(0,45fr) minmax(0,55fr)}
+ .figure-panel{max-height:none;padding:9px 12px}.figure svg{max-height:clamp(95px,21dvh,260px)}
+ .pool-panel{padding:8px}.proof-panel{padding:10px 13px}.reference{max-height:18dvh;margin-top:4px}
+ .wrap[data-split=left]{--left24:49%}.wrap[data-split=right]{--left24:33%}
+}
+@media(min-width:768px) and (orientation:portrait) and (min-height:540px){
+ .wrap{--left24:43%}.appgrid{grid-template-rows:minmax(0,42fr) minmax(0,58fr)}.figure svg{max-height:24dvh}
+}
+@media(max-width:767px) and (min-height:540px){
+ .wrap{height:100vh;height:100dvh;max-width:760px;display:flex;flex-direction:column;min-height:0;padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .toolbar{flex:none;margin-bottom:5px}.toolbar select,.toolbar button{min-height:40px;height:40px}.toolbar .nav button{width:40px}
+ .appgrid{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,29fr) minmax(0,43fr) minmax(0,28fr);grid-template-areas:"figure" "proof" "pool";gap:5px}
+ .appgrid>.panel,.appgrid>.pool{min-height:0;margin:0;padding:7px 9px;border-radius:10px}
+ .figure-panel{grid-area:figure;max-height:none}.figure{max-width:100%}.figure svg{max-height:125px}.problem{font-size:13px;line-height:1.45}.goal{font-size:13px;padding:5px 7px;margin:3px 0}.figure-panel h2{font-size:14px;margin-bottom:3px}
+ .proof-panel{grid-area:proof;overflow:auto}.proof{font-size:15px;line-height:2.05}.slot{min-height:40px}
+ .pool-panel{grid-area:pool;position:relative;max-height:none;overflow:hidden;gap:3px}.chips{flex:1;min-height:0}.pool .tip{display:none}
+ .reference{flex:none;margin:3px 0 0;max-height:17dvh;overflow:auto;font-size:11px}
+ .wrap[data-split=left] .appgrid{grid-template-rows:minmax(0,37fr) minmax(0,34fr) minmax(0,29fr)}
+ .wrap[data-split=right] .appgrid{grid-template-rows:minmax(0,21fr) minmax(0,51fr) minmax(0,28fr)}
+}
+@media(max-height:539px){.pool-panel{max-height:38dvh}.proof-panel .actions{position:static}.proof-panel .message{position:static}}
+.wrap.figure24-hidden .figure-panel{display:none}
+@media(min-width:768px) and (min-height:540px){.wrap.figure24-hidden .appgrid{grid-template-areas:"pool proof" "pool proof"}}
+@media(max-width:767px) and (min-height:540px){.wrap.figure24-hidden .appgrid{grid-template-areas:"proof" "pool";grid-template-rows:minmax(0,65fr) minmax(0,35fr)}}
+.proof-panel .actions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:4px}.proof-panel .actions button{flex:none}
+.proof-panel .message{top:53px;max-height:66px;overflow:auto}
+@media(max-width:767px) and (min-height:540px){.proof-panel h2{margin:0 0 3px;font-size:14px}.proof-panel .legend{margin:2px 0 3px;font-size:10px}.proof-panel .actions button{font-size:11px;padding:5px 6px}.proof-panel .message{max-height:52px;font-size:12px}}
+@media(max-height:539px){.proof-panel .message{position:static}}
+/* v0.24.1 — learning shell, independently scrolling content, fixed controls */
+#app{--left:40%;--upper:48%;--font:1;--pad:6px;--slot:36px;--lineheight:1.65;--chip:36px;max-width:none;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;display:flex;flex-direction:column;gap:5px;padding:max(5px,env(safe-area-inset-top)) max(7px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(7px,env(safe-area-inset-left));overflow:hidden}
+body.study241{overflow:hidden}
+#app .toolbar{margin:0;gap:5px;flex:none}#app .toolbar h1{font-size:17px}#app .toolbar .nav{margin:0}#app .toolbar select,#app .toolbar button{height:36px;min-height:36px}#app .toolbar #level{max-width:100px}#app #count{padding:4px 7px}
+.question241{flex:none;border:1px solid var(--line);border-radius:9px;background:white;padding:5px 9px;position:relative;max-height:33dvh;overflow:auto;overscroll-behavior:contain}.question241 #title{font-size:12px;color:var(--muted);margin:0 55px 1px 0}.question241 .problem,.question241 .goal{font-size:calc(14px * var(--font));line-height:1.45;margin:0;padding:0;background:transparent}.question241 .goal{margin-top:2px}.question241 #fold241{position:absolute;right:6px;top:4px;padding:3px 8px;font-size:11px;min-height:30px}.question241.collapsed #problem{display:none}
+#app .appgrid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,var(--left)) 14px minmax(0,1fr);grid-template-rows:minmax(0,var(--upper)) 14px minmax(0,1fr);grid-template-areas:"figure lr proof" "ud lr proof" "pool lr proof";gap:0}
+#app .appgrid>.panel,#app .appgrid>.pool{min-height:0;min-width:0;margin:0;padding:var(--pad);border-radius:9px;max-height:none;box-shadow:none}
+#app .figure-panel{grid-area:figure;display:flex;flex-direction:column;overflow:hidden}.figtools241{display:flex;gap:4px;align-items:center;flex:none;min-width:0}.figtools241 button,.link22-controls button{font-size:11px;min-height:30px;padding:3px 6px}.figtools241 #zoom241{margin-left:auto}.link22-controls{flex:1;gap:3px;margin:0;flex-wrap:wrap}#link22Status{display:block;min-width:0;font-size:10px;flex:1 1 100%;line-height:1.2}
+#app .figure{flex:1;min-height:0;min-width:0;width:100%;max-width:none;display:grid;place-items:center;overflow:hidden;touch-action:none;user-select:none;cursor:zoom-in}
+#app .figure svg{width:100%;height:100%;max-height:none;max-width:100%;display:block;overflow:hidden}
+#app .proof-panel{grid-area:proof;display:flex;flex-direction:column;overflow:hidden;position:relative;gap:3px}
+.proofhead241{display:flex;gap:5px;align-items:center;flex:none;min-width:0}.proofhead241 h2{font-size:14px;margin:0;flex:1}.proofhead241 .legend{margin:0;gap:3px;font-size:10px}.proofhead241 .legend span{padding:2px 4px}
+#proofScroll241{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 3px 4px;position:relative}
+#app .proof{font-size:calc(16px * var(--font));line-height:var(--lineheight);overflow-wrap:anywhere}#app .proof p{margin:3px 0}#app .slot{font-size:calc(14px * var(--font));min-height:var(--slot);min-width:68px;max-width:100%;padding:3px 7px;margin:1px 2px;line-height:1.35;scroll-margin:5px;touch-action:pan-y}
+#app .slot.filled{touch-action:none}#app .slot.correct[data-kind]{background:#e1f4e8;color:#16613d;border-color:#228359}#app .slot.wrong[data-kind]{background:#fce8e8;color:#a12f2f;border-color:#b54444}#app .slot.unanswered[data-kind]{border-color:#879aaa}
+#app .slot.active{outline-offset:1px}
+#app .pool-panel{grid-area:pool;position:relative;bottom:auto;display:flex;flex-direction:column;gap:3px;overflow:hidden}
+#app .pool-head{flex-wrap:nowrap;gap:4px;flex:none}#app .pool-head h2{font-size:14px;white-space:nowrap}.bank-filter{flex:1;display:flex;gap:3px;flex-wrap:nowrap;min-width:0}.bank-filter button{min-height:32px;font-size:11px;padding:3px 5px;flex:1;min-width:0}.bank-filter button[aria-pressed=true]{color:#fff;background:var(--blue)}
+#app .pool .tip{display:none}#selection24{font-size:11px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:13px}#selection24:empty{display:none}
+#app .chips{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 3px 3px;touch-action:pan-y}
+#app .word-group{margin:0 0 5px}#app .word-group-title{font-size:10px;margin:0 0 3px;padding:1px 4px}#app .word-group-items{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+#app .word-group-items .chip{font-size:calc(13px * var(--font));min-height:var(--chip);padding:4px 7px;line-height:1.25;max-width:100%;min-width:0;touch-action:none;overflow-wrap:anywhere;flex:0 1 auto}
+#app .word-group-items .chip.long241{flex:1 0 100%}
+#app .chip:disabled{opacity:1}
+#app .divider241{background:transparent;border:0;padding:0;display:flex;align-items:center;justify-content:center;touch-action:none;user-select:none;min-width:0;min-height:0;z-index:2}
+#splitLR241{grid-area:lr;cursor:col-resize}#splitUD241{grid-area:ud;cursor:row-resize}.divider241:after{content:"";background:#8daab9;border-radius:4px;width:4px;height:44px}#splitUD241:after{height:4px;width:44px}
+#app .footer241{flex:none;position:relative;border-top:1px solid var(--line);padding-top:3px;background:white;min-width:0}
+#app .message{position:static;max-height:none;overflow:hidden;margin:0 0 3px;padding:0;font-size:11px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis;color:#285165;background:transparent}
+#app .message:empty{display:none}
+#app .actions{position:static;display:flex;flex-wrap:nowrap;gap:3px;overflow:visible;margin:0;padding:0;border:0;background:transparent;align-items:stretch}
+#app .actions button{flex:1 1 0;min-width:0;min-height:42px;font-size:12px;line-height:1.1;padding:4px 3px;white-space:nowrap;border-radius:6px;overflow:hidden}
+#app .actions button:disabled{opacity:.45}
+#app .actions .optional241{display:none}#app .actions.wide241 .optional241{display:block}
+#app .actions #more241{flex:0 0 40px}#app .actions .wide241{display:block}
+.menu241{position:absolute;bottom:calc(100% + 4px);right:0;z-index:20;display:grid;gap:3px;width:min(220px,85vw);padding:8px;border:1px solid var(--line);border-radius:9px;background:white;box-shadow:0 4px 20px #183b4b30}.menu241 button{min-height:40px;text-align:left;white-space:normal}
+#app .reference{display:none}
+dialog.modal241{border:1px solid var(--line);border-radius:12px;max-width:min(560px,94vw);max-height:85dvh;width:100%;padding:16px;color:#172e3e;background:#fff;overflow:auto}dialog.modal241::backdrop{background:#172e3e66}.modal241 h2{margin:0 0 10px}.modal241 label{display:block;margin:10px 0}.modal241 input[type=range]{width:100%}.modal241 .secondary{min-height:40px}.modal241 .sol{white-space:pre-line}
+#hintBubble241{position:absolute;z-index:15;max-width:calc(100% - 12px);width:max-content;background:#fff6df;border:1px solid #c59448;border-radius:8px;padding:7px 28px 7px 9px;font-size:13px;line-height:1.4;box-shadow:0 3px 12px #3332;max-height:50%;overflow:auto}#hintClose241{position:absolute;top:2px;right:2px;border:0;background:transparent;font-size:18px;min-width:26px;min-height:26px}
+#celebrate241{position:absolute;bottom:100%;right:0;z-index:14;background:#e5f6eb;border:1px solid #61ad83;border-radius:9px;padding:8px;box-shadow:0 3px 12px #3332;display:flex;gap:5px;align-items:center;font-size:13px;color:#16613d}
+#celebrate241 button{font-size:11px;padding:6px}
+#app[data-density=compact]{--pad:5px;--slot:33px;--chip:33px;--lineheight:1.42}#app[data-density=roomy]{--pad:9px;--slot:42px;--chip:42px;--lineheight:1.9}
+#app.figure24-hidden .appgrid{grid-template-areas:"pool lr proof" "pool lr proof" "pool lr proof"}#app.figure24-hidden #splitUD241{display:none}
+@media(max-width:767px),(max-height:539px){
+ #app .toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px}#app .toolbar h1{grid-row:1;grid-column:1;font-size:14px}#app .toolbar #count{grid-row:1;grid-column:2;justify-self:end}#app .toolbar #homeBtn{grid-row:1;grid-column:3}#app .toolbar .nav{grid-row:2;grid-column:1/3}#app .toolbar #level{grid-row:2;grid-column:3;max-width:92px}#app .toolbar .nav button{width:32px}
+ #app .appgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,30fr) minmax(0,43fr) minmax(0,27fr) auto;grid-template-areas:"figure" "proof" "pool" "footer";gap:4px}
+ #app .divider241{display:none}#app .proof-panel{display:contents}#app .proofhead241{display:none}#proofScroll241{grid-area:proof;padding:5px 7px;background:white;border:1px solid var(--line);border-radius:8px;min-width:0}#app .footer241{grid-area:footer;border:1px solid var(--line);border-radius:8px;padding:4px}
+ #app .pool-head{min-height:30px}#app .actions button{font-size:11px;min-height:40px}#app .figure-panel{padding:4px}#app .figure24-hidden .appgrid{grid-template-areas:"proof" "pool" "footer"}
+ #app.figure24-hidden .appgrid{grid-template-rows:minmax(0,65fr) minmax(0,35fr) auto;grid-template-areas:"proof" "pool" "footer"}
+ .question241{max-height:28dvh}.question241 .problem,.question241 .goal{font-size:calc(12px * var(--font))}.question241 #title{font-size:10px}
+ #hintBubble241{position:fixed;max-width:calc(100vw - 16px);max-height:30dvh}
+}
+@media(max-height:420px){#app .appgrid{grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"figure proof" "pool proof" "footer footer"}#app.figure24-hidden .appgrid{grid-template-areas:"pool proof" "pool proof" "footer footer";grid-template-rows:minmax(0,1fr) minmax(0,1fr) auto}#app .toolbar{display:flex}#app .toolbar #count{display:none}}
+#app.figure24-hidden .figure-panel{display:none}
+#app .input-status:not(:empty){position:absolute;bottom:4px;left:4px;right:4px;padding:4px;background:#fff5f0;border:1px solid #e9b8a0;border-radius:5px;z-index:3;pointer-events:none}
+#app .pool-panel{isolation:isolate}
+#app .figure-panel:focus-within{outline-offset:-1px}
+@media(max-width:767px),(max-height:539px){#app .proof-panel{position:static}}
+</style></head><body><main id="home" class="home"><header class="home-head"><h1>証明ラボ <span>v0.24.1</span></h1><button id="noticeBtn" class="secondary">お知らせ</button></header><section id="homeNotices" class="panel"><h2>お知らせ</h2><div id="latestNotice"></div></section><section id="problemList"><h2>問題一覧</h2><div id="cards" class="cards"></div></section><section id="noticePage" class="panel" hidden><div class="notice-head"><h2>お知らせ</h2><button id="backList" class="secondary">問題一覧へ</button></div><div id="notices"></div></section><p id="loadError" role="alert"></p></main><main class="wrap" id="app" hidden><header class="toolbar" aria-label="操作メニュー"><h1>証明ラボ <span class="version">v0.24.1</span></h1><nav class="nav" aria-label="問題選択"><button id="prev" aria-label="前の問題">‹</button><select id="picker" aria-label="問題を選ぶ"></select><button id="next" aria-label="次の問題">›</button></nav><select id="level" aria-label="難易度を選ぶ"><option value="hard" selected>発展（空欄多）</option><option value="easy">基本（空欄少）</option></select><div id="count" class="count"></div><button id="homeBtn" class="secondary" type="button">一覧</button></header><section class="question241"><h2 id="title"></h2><button id="fold241" class="secondary" hidden>折りたたむ</button><p id="problem" class="problem"></p><div id="goal" class="goal"></div></section>
+<div class="appgrid" id="grid241">
+<section class="panel figure-panel"><div class="figtools241"><div class="link22-controls" id="link22Controls" hidden><button type="button" id="link22Reverse" aria-pressed="false">図から探す：OFF</button><button type="button" id="link22Clear">解除</button><span id="link22Status" role="status"></span></div><button id="zoom241" class="secondary" aria-label="図を拡大または元に戻す">拡大</button></div><div class="figure" id="figure"></div></section>
+<div id="splitLR241" class="divider241" role="separator" tabindex="0" aria-label="左右の分割" aria-orientation="vertical" aria-valuemin="30" aria-valuemax="60"></div>
+<div id="splitUD241" class="divider241" role="separator" tabindex="0" aria-label="上下の分割" aria-orientation="horizontal" aria-valuemin="25" aria-valuemax="70"></div>
+<section class="pool pool-panel" aria-label="語群"><div class="pool-head"><h2>語群</h2><div class="bank-filter" role="group" aria-label="語群の種類"><button data-filter="auto" aria-pressed="true">自動</button><button data-filter="all" aria-pressed="false">全て</button><button data-filter="reason" aria-pressed="false">根拠</button><button data-filter="formula" aria-pressed="false">式</button></div></div><div id="selection24" role="status"></div><div id="inputStatus" class="input-status" role="status" aria-live="polite"></div><div id="chips" class="chips"></div></section>
+<section class="panel proof-panel" id="proofPanel" aria-label="証明"><div class="proofhead241"><h2>証明 <span id="progress" class="sub"></span></h2><div class="legend" aria-label="空欄の種類"><span data-kind="reason">根拠</span><span data-kind="formula">式</span></div></div><div id="proofScroll241" tabindex="0" aria-label="証明本文"><div id="proof" class="proof"></div></div><div id="hintBubble241" role="status" hidden><button id="hintClose241" aria-label="ヒントを閉じる">×</button><span id="hintText241"></span></div>
+<div class="footer241"><div id="message" class="message" role="status" aria-live="polite"></div><div class="actions" id="actions241"><button class="primary" id="check">採点</button><button class="secondary" id="hint">ヒント</button><button class="secondary" id="erase" disabled>消去</button><button class="secondary" id="undo241" disabled>↶ 戻す</button><button class="secondary optional241" id="reset">再挑戦</button><button class="secondary optional241" id="solution">解答例</button><button class="secondary optional241" id="review241">復習</button><button class="secondary" id="more241" aria-label="その他の操作" aria-expanded="false">…</button></div>
+<div id="menu241" class="menu241" hidden><button class="secondary narrow241" id="resetMenu241">やり直す</button><button class="secondary narrow241" id="solutionMenu241">解答例</button><button class="secondary narrow241" id="reviewMenu241">性質・合同条件の復習</button><button class="secondary" id="settings241">表示・操作設定</button><button class="secondary" id="figure24">図を隠す</button><button class="secondary" id="poolUp">語群 ↑</button><button class="secondary" id="poolDown">語群 ↓</button><button class="secondary" id="resetLayout241">画面分割を初期化</button></div>
+<div id="celebrate241" hidden><strong>✓ 証明完成！</strong><button class="secondary" id="celebrateClose241">閉じる</button><button class="primary" id="celebrateNext241">次の問題へ</button></div></div></section></div>
+<dialog class="modal241" id="settingsDialog241"><h2>表示・操作設定</h2><label><input type="checkbox" id="auto241" checked> 次の未入力欄へ自動移動</label><label>表示密度 <select id="density241"><option value="auto">自動</option><option value="compact">コンパクト</option><option value="normal">標準</option><option value="roomy">ゆったり</option></select></label><label>文字サイズ <output id="sizeOut241">100%</output><input type="range" id="size241" min="90" max="130" step="5" value="100"></label><label>左側の幅 <input type="range" id="left241" min="30" max="60" value="40"></label><label>図形の高さ <input type="range" id="upper241" min="25" max="70" value="48"></label><button class="secondary" id="defaults241">初期設定</button> <button class="primary" data-close="settingsDialog241">閉じる</button></dialog>
+<dialog class="modal241" id="modelDialog241"><h2>解答例</h2><div id="model" class="sol"></div><button class="secondary" data-close="modelDialog241">閉じる</button></dialog>
+<dialog class="modal241" id="reviewDialog241"><h2>証明に使える性質・条件</h2><ul id="rules"></ul><button class="secondary" data-close="reviewDialog241">閉じる</button></dialog></main><script id="offline-data" type="application/json">{
+  "schemaVersion": 1,
+  "release": "0.21",
+  "reasonMaster": [
+    "仮定より",
+    "中点の定義より",
+    "対頂角は等しいから",
+    "平行線の錯角は等しいから",
+    "平行線の同位角は等しいから",
+    "錯角が等しいので",
+    "同位角が等しいので",
+    "三角形の内角の和は180°だから",
+    "一直線の角は180°だから",
+    "3組の辺がそれぞれ等しい",
+    "2組の辺とその間の角がそれぞれ等しい",
+    "1組の辺とその両端の角がそれぞれ等しい",
+    "合同な図形の対応する辺は等しいから",
+    "合同な図形の対応する角は等しいから",
+    "共通な辺だから",
+    "角の二等分線の定義より",
+    "同位角",
+    "錯角",
+    "対頂角"
+  ],
+  "notices": [
+    {
+      "id": "auto-1798527289363",
+      "date": "2026-12-29",
+      "title": "問題11を公開しました",
+      "body": "対頂角が等しいことの証明"
+    },
+    {
+      "id": "manual-1798526138627",
+      "date": "2026-12-29",
+      "title": "機能強化",
+      "body": "証明文から図形を強調できるようにしました"
+    },
+    {
+      "id": "order-1798527437722",
+      "date": "2026-12-29",
+      "title": "問題の掲載順を変更しました",
+      "body": "新しい問題の公開に伴い、問題の掲載順を変更しました。"
+    },
+    {
+      "id": "order-1798370674266",
+      "date": "2026-12-27",
+      "title": "問題の掲載順を変更しました",
+      "body": "問題1 → 問題2：平行線と合同（基本） ／ 問題2 → 問題3：対頂角と合同 ／ 問題3 → 問題5：二等辺三角形と共通な辺 ／ 問題5 → 問題4：合同から平行を証明 ／ 問題6 → 問題1：同位角と平行線になる条件 ／ 問題7 → 問題8：二等辺三角形の頂角の二等分線と垂直 ／ 問題8 → 問題9：二等辺三角形になる条件 ／ 問題9 → 問題10：線分の長さの加法と合同 ／ 問題10 → 問題7：角の二等分線と垂直"
+    },
+    {
+      "id": "auto-1798370585336-2",
+      "date": "2026-12-27",
+      "title": "問題9を修正しました",
+      "body": "線分の長さの加法と合同"
+    },
+    {
+      "id": "auto-1798370585336-1",
+      "date": "2026-12-27",
+      "title": "問題8を修正しました",
+      "body": "二等辺三角形になる条件"
+    },
+    {
+      "id": "auto-1798370585336",
+      "date": "2026-12-27",
+      "title": "問題7を修正しました",
+      "body": "二等辺三角形の頂角の二等分線と垂直"
+    },
+    {
+      "id": "auto-1798370585335",
+      "date": "2026-12-27",
+      "title": "問題6を修正しました",
+      "body": "同位角と平行線になる条件"
+    },
+    {
+      "id": "auto-1798370585334-1",
+      "date": "2026-12-27",
+      "title": "問題5を修正しました",
+      "body": "合同から平行を証明"
+    },
+    {
+      "id": "auto-1798370585334",
+      "date": "2026-12-27",
+      "title": "問題2を修正しました",
+      "body": "対頂角と合同"
+    },
+    {
+      "id": "auto-1798370585331",
+      "date": "2026-12-27",
+      "title": "問題1を修正しました",
+      "body": "平行線と合同（基本）"
+    },
+    {
+      "id": "auto-1798339545171",
+      "date": "2026-12-27",
+      "title": "問題10を公開しました",
+      "body": "角の二等分線と垂直"
+    },
+    {
+      "id": "auto-1798337869552",
+      "date": "2026-12-27",
+      "title": "問題9を公開しました",
+      "body": "線分の長さの加法と合同"
+    },
+    {
+      "id": "auto-1797952517110",
+      "date": "2026-12-23",
+      "title": "問題8を修正しました",
+      "body": "二等辺三角形になる条件"
+    },
+    {
+      "id": "auto-1797952408834",
+      "date": "2026-12-23",
+      "title": "問題7を修正しました",
+      "body": "二等辺三角形の頂角の二等分線と垂直"
+    },
+    {
+      "id": "auto-1797952287681",
+      "date": "2026-12-23",
+      "title": "問題6を修正しました",
+      "body": "同位角と平行線になる条件"
+    },
+    {
+      "id": "auto-1797952137704",
+      "date": "2026-12-23",
+      "title": "問題5を修正しました",
+      "body": "合同から平行を証明"
+    },
+    {
+      "id": "auto-1797951769296",
+      "date": "2026-12-23",
+      "title": "問題4を非公開にしました",
+      "body": "三角形の内角と外角"
+    },
+    {
+      "id": "auto-1797951744330",
+      "date": "2026-12-23",
+      "title": "問題3を修正しました",
+      "body": "二等辺三角形と共通な辺"
+    },
+    {
+      "id": "auto-1797951631247",
+      "date": "2026-12-23",
+      "title": "問題1を修正しました",
+      "body": "平行線と合同（基本）"
+    },
+    {
+      "id": "auto-1797951580121",
+      "date": "2026-12-22",
+      "title": "問題2を修正しました",
+      "body": "対頂角と合同"
+    },
+    {
+      "id": "auto-1797951498726",
+      "date": "2026-12-22",
+      "title": "問題1を修正しました",
+      "body": "平行線と合同（基本）"
+    },
+    {
+      "id": "release-010",
+      "date": "2026-12-22",
+      "title": "証明ラボ v0.10 に更新しました",
+      "body": "問題一覧とお知らせを追加し、問題データを分離しました。擬似全画面機能は廃止しました。既存の8問は引き続き学習できます。"
+    }
+  ],
+  "problems": [
+    {
+      "id": "p11",
+      "number": 1,
+      "revision": 2,
+      "status": "published",
+      "title": "対頂角が等しいことの証明",
+      "problem": "2直線が交わってできる角を、図のように∠a、∠b、∠cとする。",
+      "goal": "∠a＝∠c であることを証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"交わる2直線と角a、b、c\">\u003cline class=\"line\" x1=\"40\" y1=\"22\" x2=\"300\" y2=\"182\"/>\u003cline class=\"line\" x1=\"40\" y1=\"182\" x2=\"300\" y2=\"22\"/>\u003cpath class=\"mark\" d=\"M144.450,86.277 A30 30 0 0 1 195.550,86.277\"/>\u003cpath class=\"mark\" d=\"M195.550,86.277 A30 30 0 0 1 195.550,117.723\"/>\u003cpath class=\"mark\" d=\"M195.550,117.723 A30 30 0 0 1 144.450,117.723\"/>\u003ctext x=\"165\" y=\"55\">a\u003c/text>\u003ctext x=\"224\" y=\"107\">b\u003c/text>\u003ctext x=\"165\" y=\"157\">c\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          {
+            "id": "b1",
+            "a": "一直線の角は180°だから",
+            "h": "隣り合う2つの角が一直線をつくっています。",
+            "kind": "reason"
+          },
+          "、"
+        ],
+        [
+          {
+            "id": "b2",
+            "a": "∠a＋∠b＝180°",
+            "h": "上側と右側の角の和を考えよう。",
+            "kind": "formula"
+          },
+          "、"
+        ],
+        [
+          {
+            "id": "b3",
+            "a": "∠c＋∠b＝180°",
+            "h": "下側と右側の角の和を考えよう。",
+            "kind": "formula"
+          }
+        ],
+        [
+          "よって、"
+        ],
+        [
+          {
+            "id": "b4",
+            "a": "∠a＝180°－∠b",
+            "h": "1つ目の式の両辺から∠bを引こう。",
+            "kind": "formula"
+          },
+          "、"
+        ],
+        [
+          {
+            "id": "b5",
+            "a": "∠c＝180°－∠b",
+            "h": "2つ目の式の両辺から∠bを引こう。",
+            "kind": "formula"
+          }
+        ],
+        [
+          "したがって、",
+          {
+            "id": "b6",
+            "a": "∠a＝∠c",
+            "h": "2つの角は同じ式で表されています。",
+            "kind": "formula"
+          },
+          "。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b6"
+          ],
+          "words": [
+            "一直線の角は180°だから",
+            "∠a＋∠b＝180°",
+            "∠c＋∠b＝180°",
+            "∠a＝180°－∠b",
+            "∠c＝180°－∠b",
+            "∠a＝∠c",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "∠a＋∠c＝180°",
+            "∠a＝∠b",
+            "∠c＝180°－∠a"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b4",
+            "b6"
+          ],
+          "words": [
+            "一直線の角は180°だから",
+            "∠c＋∠b＝180°",
+            "∠a＝∠c",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "∠a＋∠c＝180°",
+            "∠a＝∠b",
+            "∠c＝180°－∠a",
+            "∠a＝180°－∠b",
+            "∠a＋∠b＝180°"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "1:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    40,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    22
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    182
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    182
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    40,
+                    182
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    182
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    40,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    22
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    182
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    182
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    40,
+                    182
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    182
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "6:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    40,
+                    22
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    300,
+                    22
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    300,
+                    182
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    40,
+                    182
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p06",
+      "number": 2,
+      "revision": 5,
+      "status": "published",
+      "title": "同位角と平行線になる条件",
+      "problem": "直線 ℓ、m を直線 EF が横切り、交点をそれぞれ P、Q とする。図の A、P、B と C、Q、D はそれぞれ一直線上にあり、∠EPB＝∠PQD である。",
+      "goal": "ℓ∥m を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cline class=\"line\" x1=\"9\" y1=\"72\" x2=\"295\" y2=\"72\" />\u003cline class=\"line\" x1=\"25\" y1=\"154\" x2=\"311\" y2=\"154\" />\u003cline class=\"line\" x1=\"79.97\" y1=\"25.26\" x2=\"248.24\" y2=\"199.92\" />\u003cpath class=\"mark\" d=\"M116.848,63.538 A11.75 11.75 0 0 1 136.75,72\"/>\u003cpath class=\"mark\" d=\"M194.634,144.278 A13.5 13.5 0 0 1 217.5,154\"/>\u003ctext x=\"302\" y=\"78\">ℓ\u003c/text>\u003ctext x=\"316\" y=\"157\">m\u003c/text>\u003ctext x=\"129\" y=\"52\">P\u003c/text>\u003ctext x=\"208\" y=\"136\">Q\u003c/text>\u003ctext x=\"70\" y=\"65\">A\u003c/text>\u003ctext x=\"250\" y=\"66\">B\u003c/text>\u003ctext x=\"72\" y=\"147\">C\u003c/text>\u003ctext x=\"263\" y=\"149\">D\u003c/text>\u003ctext x=\"84.97\" y=\"18.26\">E\u003c/text>\u003ctext x=\"253.24\" y=\"192.92\">F\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "仮定より、",
+          {
+            "a": "∠EPB＝∠PQD",
+            "h": "問題文に示されている等しい角です。",
+            "id": "b1",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          "∠EPB と ∠PQD は",
+          {
+            "a": "同位角",
+            "h": "交点の同じ側・同じ位置にある角です。",
+            "id": "b2",
+            "kind": "reason"
+          },
+          "であり、"
+        ],
+        [
+          {
+            "a": "同位角が等しいので",
+            "h": "平行線の性質の逆、平行線になる条件を使います。",
+            "id": "b3",
+            "kind": "reason"
+          },
+          "、ℓ∥m。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3"
+          ],
+          "words": [
+            "∠EPB＝∠PQD",
+            "同位角",
+            "同位角が等しいので",
+            "錯角",
+            "対頂角",
+            "錯角が等しいので",
+            "平行線の同位角は等しいから",
+            "対頂角は等しいから",
+            "∠EPB＝∠CQP"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b3"
+          ],
+          "words": [
+            "同位角",
+            "同位角が等しいので",
+            "錯角",
+            "対頂角",
+            "錯角が等しいので",
+            "平行線の同位角は等しいから",
+            "対頂角は等しいから",
+            "∠EPB＝∠CQP"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    79.97,
+                    25.260000000000005
+                  ],
+                  [
+                    125,
+                    72
+                  ],
+                  [
+                    287,
+                    72
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    125,
+                    72
+                  ],
+                  [
+                    204,
+                    154
+                  ],
+                  [
+                    303,
+                    154
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    79.97,
+                    25.260000000000005
+                  ],
+                  [
+                    125,
+                    72
+                  ],
+                  [
+                    287,
+                    72
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    125,
+                    72
+                  ],
+                  [
+                    204,
+                    154
+                  ],
+                  [
+                    303,
+                    154
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p01",
+      "number": 3,
+      "revision": 6,
+      "status": "published",
+      "title": "平行線と合同（基本）",
+      "problem": "平行な2直線 ℓ、m 上に、それぞれ点 A、B をとる。線分 AB の中点 O を通る直線 n が ℓ、m と交わる点をそれぞれ P、Q とする。ただし n は AB とも異なる。",
+      "goal": "AP＝BQ を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"96,40 269,40 166,103\"/>\u003cpolygon class=\"tri2\" points=\"236,166 63,166 166,103\"/>\u003cline class=\"line\" x1=\"22.801\" y1=\"40\" x2=\"298.138\" y2=\"40\" />\u003cline class=\"line\" x1=\"18\" y1=\"166\" x2=\"302.149\" y2=\"166\" />\u003cline class=\"line\" x1=\"96\" y1=\"40\" x2=\"236\" y2=\"166\" />\u003cline class=\"line\" x1=\"287.768\" y1=\"28.521\" x2=\"44.232\" y2=\"177.479\" />\u003cpath class=\"mark\" d=\"M177.5,35 L187.5,40 L177.5,45\"/>\u003cpath class=\"mark\" d=\"M144.5,161 L154.5,166 L144.5,171\"/>\u003ctext x=\"320\" y=\"44\">ℓ\u003c/text>\u003ctext x=\"320\" y=\"168\">m\u003c/text>\u003ctext x=\"295\" y=\"24\">n\u003c/text>\u003ctext x=\"91\" y=\"28\">A\u003c/text>\u003ctext x=\"263\" y=\"28\">P\u003c/text>\u003ctext x=\"164\" y=\"94\">O\u003c/text>\u003ctext x=\"240\" y=\"185\">B\u003c/text>\u003ctext x=\"66\" y=\"184\">Q\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△AOP と △BOQ において、"
+        ],
+        [
+          "仮定より",
+          "、O は AB の中点だから、",
+          {
+            "a": "AO＝BO",
+            "h": "中点によって AB は等しい2つの線分に分かれます。",
+            "id": "b1",
+            "kind": "formula"
+          },
+          " …①"
+        ],
+        [
+          {
+            "a": "対頂角は等しいから",
+            "h": "O で交わる2直線の角に注目。",
+            "id": "b2",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠AOP＝∠BOQ",
+            "h": "O を頂点とする向かい合う角です。",
+            "id": "b3",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          "ℓ∥m であり、",
+          {
+            "a": "平行線の錯角は等しいから",
+            "h": "AB を横切る直線と見ると、錯角の関係です。",
+            "id": "b4",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠OAP＝∠OBQ",
+            "h": "①の辺 AO、BO のもう一方の端の角です。",
+            "id": "b5",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "a": "1組の辺とその両端の角がそれぞれ等しい",
+            "h": "等しいのは1組の辺と、その両端の角です。",
+            "id": "b6",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "a": "△AOP≡△BOQ",
+            "h": "A と B、O と O、P と Q が対応します。",
+            "id": "b7",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する辺は等しいから",
+            "h": "示したいのは線分の長さです。",
+            "id": "b8",
+            "kind": "reason"
+          },
+          "、AP＝BQ。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8"
+          ],
+          "words": [
+            "AO＝BO",
+            "対頂角は等しいから",
+            "∠AOP＝∠BOQ",
+            "平行線の錯角は等しいから",
+            "∠OAP＝∠OBQ",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "△AOP≡△BOQ",
+            "合同な図形の対応する辺は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "AP＝BQ",
+            "∠AOP＝∠OBQ",
+            "平行線の同位角は等しいから"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b4",
+            "b6",
+            "b7",
+            "b8"
+          ],
+          "words": [
+            "対頂角は等しいから",
+            "平行線の錯角は等しいから",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "△AOP≡△BOQ",
+            "合同な図形の対応する辺は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "AP＝BQ",
+            "∠AOP＝∠OBQ",
+            "平行線の同位角は等しいから"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    269,
+                    40
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    63,
+                    166
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:1",
+            "shapes": [
+              {
+                "kind": "point",
+                "pts": [
+                  [
+                    166,
+                    103
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    236,
+                    166
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    166,
+                    103
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    166,
+                    103
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    269,
+                    40
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    63,
+                    166
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:3",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    269,
+                    40
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    63,
+                    166
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    269,
+                    40
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    166,
+                    103
+                  ],
+                  [
+                    63,
+                    166
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    96,
+                    40
+                  ],
+                  [
+                    269,
+                    40
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    236,
+                    166
+                  ],
+                  [
+                    63,
+                    166
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p02",
+      "number": 4,
+      "revision": 5,
+      "status": "published",
+      "title": "対頂角と合同",
+      "problem": "線分 AC と BD が点 O で交わっている。AO＝CO、BO＝DO である。",
+      "goal": "AB＝CD を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"46,24 72,142 170,102\"/>\u003cpolygon class=\"tri2\" points=\"294,180 268,62 170,102\"/>\u003cline class=\"line\" x1=\"46\" y1=\"24\" x2=\"72\" y2=\"142\" />\u003cline class=\"line\" x1=\"294\" y1=\"180\" x2=\"268\" y2=\"62\" />\u003cline class=\"line\" x1=\"46\" y1=\"24\" x2=\"294\" y2=\"180\" />\u003cline class=\"line\" x1=\"72\" y1=\"142\" x2=\"268\" y2=\"62\" />\u003cline class=\"mark\" x1=\"111.195\" y1=\"57.921\" x2=\"104.805\" y2=\"68.079\" />\u003cline class=\"mark\" x1=\"228.805\" y1=\"146.079\" x2=\"235.195\" y2=\"135.921\" />\u003cline class=\"mark\" x1=\"115.955\" y1=\"117.579\" x2=\"120.49\" y2=\"128.689\" />\u003cline class=\"mark\" x1=\"121.51\" y1=\"115.311\" x2=\"126.045\" y2=\"126.421\" />\u003cline class=\"mark\" x1=\"224.045\" y1=\"86.421\" x2=\"219.51\" y2=\"75.311\" />\u003cline class=\"mark\" x1=\"218.49\" y1=\"88.689\" x2=\"213.955\" y2=\"77.579\" />\u003ctext x=\"40\" y=\"16\">A\u003c/text>\u003ctext x=\"67\" y=\"161\">B\u003c/text>\u003ctext x=\"166\" y=\"94\">O\u003c/text>\u003ctext x=\"297\" y=\"197\">C\u003c/text>\u003ctext x=\"268\" y=\"54\">D\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△AOB と △COD において、"
+        ],
+        [
+          {
+            "a": "仮定より",
+            "h": "問題文で与えられている条件です。",
+            "id": "b1",
+            "kind": "reason"
+          },
+          "、AO＝CO …①、BO＝DO …②"
+        ],
+        [
+          {
+            "a": "対頂角は等しいから",
+            "h": "O の向かい合う角に注目。",
+            "id": "b2",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠AOB＝∠COD",
+            "h": "①②の辺に挟まれた角です。",
+            "id": "b3",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "a": "2組の辺とその間の角がそれぞれ等しい",
+            "h": "2組の辺とその間の角が等しい。",
+            "id": "b4",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "a": "△AOB≡△COD",
+            "h": "A↔C、O↔O、B↔D の順です。",
+            "id": "b5",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する辺は等しいから",
+            "h": "合同を示した後に対応する辺を使います。",
+            "id": "b6",
+            "kind": "reason"
+          },
+          "、AB＝CD。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6"
+          ],
+          "words": [
+            "仮定より",
+            "対頂角は等しいから",
+            "∠AOB＝∠COD",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "△AOB≡△COD",
+            "合同な図形の対応する辺は等しいから",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "平行線の錯角は等しいから",
+            "AB＝CD",
+            "∠AOB＝∠DOC"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b4",
+            "b6"
+          ],
+          "words": [
+            "対頂角は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "平行線の錯角は等しいから",
+            "AB＝CD",
+            "∠AOB＝∠DOC"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    46,
+                    24
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    72,
+                    142
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    294,
+                    180
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    268,
+                    62
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    46,
+                    24
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    294,
+                    180
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    72,
+                    142
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    268,
+                    62
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    46,
+                    24
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    72,
+                    142
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    294,
+                    180
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    268,
+                    62
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    46,
+                    24
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    72,
+                    142
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    294,
+                    180
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    268,
+                    62
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    46,
+                    24
+                  ],
+                  [
+                    72,
+                    142
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    294,
+                    180
+                  ],
+                  [
+                    268,
+                    62
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p05",
+      "number": 5,
+      "revision": 5,
+      "status": "published",
+      "title": "合同から平行を証明",
+      "problem": "線分 AC と BD が点 O で交わっている。AO＝CO、BO＝DO である。",
+      "goal": "AB∥CD を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"68,36 46,153 170,102\"/>\u003cpolygon class=\"tri2\" points=\"272,168 294,51 170,102\"/>\u003cline class=\"line\" x1=\"68\" y1=\"36\" x2=\"46\" y2=\"153\" />\u003cline class=\"line\" x1=\"272\" y1=\"168\" x2=\"294\" y2=\"51\" />\u003cline class=\"line\" x1=\"68\" y1=\"36\" x2=\"272\" y2=\"168\" />\u003cline class=\"line\" x1=\"46\" y1=\"153\" x2=\"294\" y2=\"51\" />\u003cline class=\"mark\" x1=\"122.26\" y1=\"63.963\" x2=\"115.74\" y2=\"74.037\" />\u003cline class=\"mark\" x1=\"217.74\" y1=\"140.037\" x2=\"224.26\" y2=\"129.963\" />\u003cline class=\"mark\" x1=\"102.943\" y1=\"123.092\" x2=\"107.508\" y2=\"134.19\" />\u003cline class=\"mark\" x1=\"108.492\" y1=\"120.81\" x2=\"113.057\" y2=\"131.908\" />\u003cline class=\"mark\" x1=\"237.057\" y1=\"80.908\" x2=\"232.492\" y2=\"69.81\" />\u003cline class=\"mark\" x1=\"231.508\" y1=\"83.19\" x2=\"226.943\" y2=\"72.092\" />\u003ctext x=\"73\" y=\"29\">A\u003c/text>\u003ctext x=\"44\" y=\"174\">B\u003c/text>\u003ctext x=\"166\" y=\"91\">O\u003c/text>\u003ctext x=\"277\" y=\"184\">C\u003c/text>\u003ctext x=\"299\" y=\"44\">D\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△AOB と △COD において、仮定より、AO＝CO …①、",
+          {
+            "id": "b6",
+            "a": "BO＝DO",
+            "h": "仮定から分かることがあります。",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          {
+            "a": "対頂角は等しいから",
+            "h": "交わる2直線の対頂角です。",
+            "id": "b1",
+            "kind": "reason"
+          },
+          "、∠AOB＝∠COD …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "a": "2組の辺とその間の角がそれぞれ等しい",
+            "h": "2組の辺とその間の角です。",
+            "id": "b2",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "id": "b7",
+            "a": "△AOB≡△COD",
+            "h": "合同条件が成り立っています。どの三角形同士が合同でしょうか。",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する角は等しいから",
+            "h": "平行を示すため、まず対応する角に注目します。",
+            "id": "b3",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠OAB＝∠OCD",
+            "h": "直線 AC が AB と CD を横切るときの錯角です。",
+            "id": "b4",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "錯角が等しいので",
+            "h": "角が等しいことから平行を導くので、平行線になる条件を使います。",
+            "id": "b5",
+            "kind": "reason"
+          },
+          "、AB∥CD。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7"
+          ],
+          "words": [
+            "対頂角は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "∠OAB＝∠OCD",
+            "錯角が等しいので",
+            "合同な図形の対応する辺は等しいから",
+            "平行線の錯角は等しいから",
+            "同位角が等しいので",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "∠OAB＝∠ODC",
+            "AB＝CD",
+            "BO＝DO",
+            "△AOB≡△COD",
+            "仮定より"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b3",
+            "b5",
+            "b6"
+          ],
+          "words": [
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "錯角が等しいので",
+            "合同な図形の対応する辺は等しいから",
+            "平行線の錯角は等しいから",
+            "同位角が等しいので",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "∠OAB＝∠ODC",
+            "AB＝CD",
+            "BO＝DO",
+            "仮定より"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    46,
+                    153
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    294,
+                    51
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "0:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    46,
+                    153
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    294,
+                    51
+                  ],
+                  [
+                    170,
+                    102
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    46,
+                    153
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    294,
+                    51
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    46,
+                    153
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    294,
+                    51
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    46,
+                    153
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    102
+                  ],
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    294,
+                    51
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    68,
+                    36
+                  ],
+                  [
+                    46,
+                    153
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    272,
+                    168
+                  ],
+                  [
+                    294,
+                    51
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p03",
+      "number": 6,
+      "revision": 4,
+      "status": "published",
+      "title": "二等辺三角形と共通な辺",
+      "problem": "AB＝AC の三角形 ABC がある。辺 BC の中点を D とする。",
+      "goal": "∠BAD＝∠CAD を証明しよう。",
+      "fig": "\u003csvg viewBox=\"0 0 340 205\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"問題の図形\">\u003cpath class=\"tri1\" d=\"M170 27L55 169L170 169Z\"/>\u003cpath class=\"tri2\" d=\"M170 27L285 169L170 169Z\"/>\u003cpath class=\"line\" d=\"M170 27L55 169H285Z M170 27V169\"/>\u003cpath class=\"mark\" d=\"M104 91l11 9M225 100l11-9M110 163v12m6-12v12M225 163v12m6-12v12\"/>\u003ctext x=\"165\" y=\"19\">A\u003c/text>\u003ctext x=\"40\" y=\"184\">B\u003c/text>\u003ctext x=\"287\" y=\"184\">C\u003c/text>\u003ctext x=\"165\" y=\"188\">D\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△ABD と △ACD において、"
+        ],
+        [
+          {
+            "a": "仮定より",
+            "h": "AB＝AC は仮定です。",
+            "id": "b1",
+            "kind": "reason"
+          },
+          "、AB＝AC …①"
+        ],
+        [
+          "D は BC の中点だから、",
+          {
+            "a": "BD＝CD",
+            "h": "中点で分けられる2つの線分。",
+            "id": "b2",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          {
+            "a": "共通な辺だから",
+            "h": "AD はどちらの三角形にもあります。",
+            "id": "b3",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "AD＝AD",
+            "h": "2つの三角形に共通する辺。",
+            "id": "b4",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "a": "3組の辺がそれぞれ等しい",
+            "h": "角ではなく3組の辺が等しい。",
+            "id": "b5",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "a": "△ABD≡△ACD",
+            "h": "A↔A、B↔C、D↔D です。",
+            "id": "b6",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する角は等しいから",
+            "h": "証明したいのは角の大きさです。",
+            "id": "b7",
+            "kind": "reason"
+          },
+          "、∠BAD＝∠CAD。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7"
+          ],
+          "words": [
+            "仮定より",
+            "BD＝CD",
+            "共通な辺だから",
+            "AD＝AD",
+            "3組の辺がそれぞれ等しい",
+            "△ABD≡△ACD",
+            "合同な図形の対応する角は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "対頂角は等しいから",
+            "AB＝BD",
+            "∠BAD＝∠CAD"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b3",
+            "b5",
+            "b7"
+          ],
+          "words": [
+            "BD＝CD",
+            "共通な辺だから",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "対頂角は等しいから",
+            "AB＝BD",
+            "∠BAD＝∠CAD"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    55,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    285,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    55,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    285,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:0",
+            "shapes": [
+              {
+                "kind": "point",
+                "pts": [
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    55,
+                    169
+                  ],
+                  [
+                    285,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    55,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    285,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    55,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    285,
+                    169
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    55,
+                    169
+                  ],
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    285,
+                    169
+                  ],
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    169
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p10",
+      "number": 8,
+      "revision": 3,
+      "status": "published",
+      "title": "角の二等分線と垂直",
+      "problem": "AB＝AC の二等辺三角形 ABC がある。∠BAC の二等分線と辺 BC との交点を D とする。",
+      "goal": "BD＝CD、AD⊥BC を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 240\" role=\"img\" aria-label=\"問題の図形\">\u003cpath class=\"tri1\" d=\"M170 25L60 180H170Z\"/>\u003cpath class=\"tri2\" d=\"M170 25L280 180H170Z\"/>\u003cpath class=\"line\" d=\"M170 25L60 180H280Z M170 25V180\"/>\u003cpath class=\"mark\" d=\"M109 98L121 107 M219 107L231 98 M153 49 A29.4 29.4 0 0 0 170 54.4 M170 54.4 A29.4 29.4 0 0 0 187 49\"/>\u003ctext x=\"165\" y=\"17\">A\u003c/text>\u003ctext x=\"45\" y=\"197\">B\u003c/text>\u003ctext x=\"285\" y=\"197\">C\u003c/text>\u003ctext x=\"165\" y=\"199\">D\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△ABD と △ACD において、"
+        ],
+        [
+          "仮定より",
+          "、",
+          {
+            "id": "b1",
+            "a": "AB＝AC",
+            "h": "二等辺三角形の等しい2辺です。",
+            "kind": "formula"
+          },
+          " …①"
+        ],
+        [
+          {
+            "id": "b2",
+            "a": "角の二等分線の定義より",
+            "h": "AD は頂角の二等分線です。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b3",
+            "a": "∠BAD＝∠CAD",
+            "h": "頂点 A にできる2つの角です。",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          {
+            "id": "b4",
+            "a": "共通な辺だから",
+            "h": "AD は両方の三角形に含まれます。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b5",
+            "a": "AD＝AD",
+            "h": "共通する辺です。",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "id": "b6",
+            "a": "2組の辺とその間の角がそれぞれ等しい",
+            "h": "等しい2辺とその間の角に注目。",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "id": "b7",
+            "a": "△ABD≡△ACD",
+            "h": "A↔A、B↔C、D↔D の順です。",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "id": "b8",
+            "a": "合同な図形の対応する辺は等しいから",
+            "h": "合同から対応する辺の等しさを導きます。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b9",
+            "a": "BD＝CD",
+            "h": "底辺の2つの線分です。",
+            "kind": "formula"
+          },
+          " …④"
+        ],
+        [
+          "また、",
+          {
+            "id": "b10",
+            "a": "合同な図形の対応する角は等しいから",
+            "h": "合同から対応する角の等しさを導きます。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b11",
+            "a": "∠ADB＝∠ADC",
+            "h": "頂点 D の対応する角です。",
+            "kind": "formula"
+          },
+          " …⑤"
+        ],
+        [
+          {
+            "id": "b12",
+            "a": "一直線の角は180°だから",
+            "h": "B、D、C は一直線上にあります。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b13",
+            "a": "∠ADB＋∠ADC＝180°",
+            "h": "隣り合う角の和です。",
+            "kind": "formula"
+          },
+          " …⑥"
+        ],
+        [
+          "⑤、⑥より、",
+          {
+            "id": "b14",
+            "a": "∠ADB＝∠ADC＝90°",
+            "h": "等しい2角の和が180°です。",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          "したがって、",
+          {
+            "id": "b15",
+            "a": "AD⊥BC",
+            "h": "直角に交わる2直線は垂直です。",
+            "kind": "formula"
+          },
+          " …⑦"
+        ],
+        [
+          "④、⑦より、BD＝CD、AD⊥BC が示された。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b2",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b9",
+            "b10",
+            "b12",
+            "b13",
+            "b14",
+            "b15"
+          ],
+          "words": [
+            "AB＝AC",
+            "角の二等分線の定義より",
+            "∠BAD＝∠CAD",
+            "共通な辺だから",
+            "AD＝AD",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "△ABD≡△ACD",
+            "合同な図形の対応する辺は等しいから",
+            "BD＝CD",
+            "合同な図形の対応する角は等しいから",
+            "∠ADB＝∠ADC",
+            "一直線の角は180°だから",
+            "∠ADB＋∠ADC＝180°",
+            "∠ADB＝∠ADC＝90°",
+            "AD⊥BC",
+            "3組の辺がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "AB＝BD",
+            "∠ADB＝∠ACD",
+            "△ABD≡△CAD",
+            "AD∥BC"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b3",
+            "b5",
+            "b6",
+            "b8",
+            "b10",
+            "b12",
+            "b14"
+          ],
+          "words": [
+            "角の二等分線の定義より",
+            "∠BAD＝∠CAD",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "合同な図形の対応する角は等しいから",
+            "一直線の角は180°だから",
+            "∠ADB＝∠ADC＝90°",
+            "3組の辺がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "AB＝BD",
+            "∠ADB＝∠ACD",
+            "△ABD≡△CAD",
+            "AD∥BC",
+            "共通な辺だから",
+            "AD＝AD"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    280,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    60,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    280,
+                    180
+                  ],
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    280,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    280,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "6:3",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    60,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "7:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    60,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "8:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    60,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "9:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "10:0",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    280,
+                    180
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    25
+                  ],
+                  [
+                    170,
+                    180
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    60,
+                    180
+                  ],
+                  [
+                    280,
+                    180
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p07",
+      "number": 9,
+      "revision": 5,
+      "status": "published",
+      "title": "二等辺三角形の頂角の二等分線と垂直",
+      "problem": "AB＝AC の二等辺三角形 ABC で、底辺 BC の中点を M とする。",
+      "goal": "∠BAM＝∠CAM、AM⊥BC を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"162,22 80,170 162,170\"/>\u003cpolygon class=\"tri2\" points=\"162,22 244,170 162,170\"/>\u003cline class=\"line\" x1=\"162\" y1=\"22\" x2=\"80\" y2=\"170\" />\u003cline class=\"line\" x1=\"162\" y1=\"22\" x2=\"244\" y2=\"170\" />\u003cline class=\"line\" x1=\"80\" y1=\"170\" x2=\"244\" y2=\"170\" />\u003cline class=\"line\" x1=\"162\" y1=\"22\" x2=\"162\" y2=\"170\" />\u003cline class=\"mark\" x1=\"126.248\" y1=\"98.908\" x2=\"115.752\" y2=\"93.092\" />\u003cline class=\"mark\" x1=\"208.248\" y1=\"93.092\" x2=\"197.752\" y2=\"98.908\" />\u003cline class=\"mark\" x1=\"118\" y1=\"164\" x2=\"118\" y2=\"176\" />\u003cline class=\"mark\" x1=\"124\" y1=\"164\" x2=\"124\" y2=\"176\" />\u003cline class=\"mark\" x1=\"200\" y1=\"164\" x2=\"200\" y2=\"176\" />\u003cline class=\"mark\" x1=\"206\" y1=\"164\" x2=\"206\" y2=\"176\" />\u003ctext x=\"167\" y=\"15\">A\u003c/text>\u003ctext x=\"65\" y=\"185\">B\u003c/text>\u003ctext x=\"249\" y=\"186\">C\u003c/text>\u003ctext x=\"167\" y=\"189\">M\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△ABM と △ACM において、"
+        ],
+        [
+          "仮定より",
+          "、",
+          {
+            "a": "AB＝AC",
+            "h": "二等辺三角形の等しい2辺です。",
+            "id": "b2",
+            "kind": "formula"
+          },
+          " …①"
+        ],
+        [
+          "M は BC の中点だから、",
+          {
+            "a": "BM＝CM",
+            "h": "底辺は中点で等しく分けられます。",
+            "id": "b3",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          "共通な辺だから",
+          "、",
+          {
+            "a": "AM＝AM",
+            "h": "共通な辺の長さは等しいです。",
+            "id": "b5",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "a": "3組の辺がそれぞれ等しい",
+            "h": "3組の辺の等しさを示しました。",
+            "id": "b6",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "a": "△ABM≡△ACM",
+            "h": "A、B、M は A、C、M に対応します。",
+            "id": "b7",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する角は等しいから",
+            "h": "合同から対応する角の等しさを導きます。",
+            "id": "b8",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠BAM＝∠CAM",
+            "h": "頂点 A の対応する角です。",
+            "id": "b9",
+            "kind": "formula"
+          },
+          " …④"
+        ],
+        [
+          "また、",
+          "∠AMB＝∠AMC",
+          " …⑤"
+        ],
+        [
+          {
+            "a": "一直線の角は180°だから",
+            "h": "B、M、C は一直線上にあります。",
+            "id": "b11",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "∠AMB＋∠AMC＝180°",
+            "h": "隣り合う2角の和です。",
+            "id": "b12",
+            "kind": "formula"
+          },
+          " …⑥"
+        ],
+        [
+          "⑤、⑥より、",
+          {
+            "a": "∠AMB＝∠AMC＝90°",
+            "h": "等しい2角の和が180°なので、それぞれ90°です。",
+            "id": "b13",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          "したがって、",
+          {
+            "a": "AM⊥BC",
+            "h": "直角に交わる2直線は垂直です。",
+            "id": "b14",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          "④と合わせて、∠BAM＝∠CAM、AM⊥BC が示された。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b2",
+            "b3",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9",
+            "b11",
+            "b12",
+            "b13",
+            "b14"
+          ],
+          "words": [
+            "仮定より",
+            "AB＝AC",
+            "BM＝CM",
+            "共通な辺だから",
+            "AM＝AM",
+            "3組の辺がそれぞれ等しい",
+            "△ABM≡△ACM",
+            "合同な図形の対応する角は等しいから",
+            "∠BAM＝∠CAM",
+            "∠AMB＝∠AMC",
+            "一直線の角は180°だから",
+            "∠AMB＋∠AMC＝180°",
+            "∠AMB＝∠AMC＝90°",
+            "AM⊥BC",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "AB＝BM",
+            "∠ABM＝∠ACM",
+            "∠AMB＝∠AMC＝180°",
+            "AM∥BC"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b3",
+            "b6",
+            "b8",
+            "b11",
+            "b13",
+            "b2"
+          ],
+          "words": [
+            "BM＝CM",
+            "共通な辺だから",
+            "3組の辺がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "∠AMB＝∠AMC",
+            "一直線の角は180°だから",
+            "∠AMB＝∠AMC＝90°",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "対頂角は等しいから",
+            "三角形の内角の和は180°だから",
+            "AB＝BM",
+            "∠ABM＝∠ACM",
+            "∠AMB＝∠AMC＝180°",
+            "AM∥BC",
+            "AB＝AC"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    244,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:0",
+            "shapes": [
+              {
+                "kind": "point",
+                "pts": [
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    244,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    244,
+                    170
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    244,
+                    170
+                  ],
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "6:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "7:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "8:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    80,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "9:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "10:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    244,
+                    170
+                  ],
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    162,
+                    22
+                  ],
+                  [
+                    162,
+                    170
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    80,
+                    170
+                  ],
+                  [
+                    244,
+                    170
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p08",
+      "number": 10,
+      "revision": 5,
+      "status": "published",
+      "title": "二等辺三角形になる条件",
+      "problem": "三角形 ABC において、∠B＝∠C である。",
+      "goal": "AB＝AC を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"170,27 81,181 170,181\"/>\u003cpolygon class=\"tri2\" points=\"170,27 259,181 170,181\"/>\u003cline class=\"line\" x1=\"170\" y1=\"27\" x2=\"81\" y2=\"181\" />\u003cline class=\"line\" x1=\"170\" y1=\"27\" x2=\"259\" y2=\"181\" />\u003cline class=\"line\" x1=\"81\" y1=\"181\" x2=\"259\" y2=\"181\" />\u003cline class=\"aux\" x1=\"170\" y1=\"27\" x2=\"170\" y2=\"181\" />\u003cpath class=\"mark\" d=\"M93.509,159.355 A25 25 0 0 1 106,181\"/>\u003cpath class=\"mark\" d=\"M234,181 A25 25 0 0 1 246.491,159.355\"/>\u003cpath class=\"mark\" d=\"M157.491,48.645 A25 25 0 0 0 170,52\"/>\u003cpath class=\"mark\" d=\"M154.989,52.974 A30 30 0 0 0 170,57\"/>\u003cpath class=\"mark\" d=\"M170,52 A25 25 0 0 0 182.509,48.645\"/>\u003cpath class=\"mark\" d=\"M170,57 A30 30 0 0 0 185.011,52.974\"/>\u003ctext x=\"175\" y=\"20\">A\u003c/text>\u003ctext x=\"66\" y=\"196\">B\u003c/text>\u003ctext x=\"264\" y=\"197\">C\u003c/text>\u003ctext x=\"175\" y=\"200\">D\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "∠BAC の二等分線をひき、辺 BC との交点を D とする。"
+        ],
+        [
+          "△ABD と △ACD において、"
+        ],
+        [
+          "仮定より",
+          "、",
+          {
+            "a": "∠ABD＝∠ACD",
+            "h": "D は BC 上にあるので、∠ABD は ∠B、∠ACD は ∠C です。",
+            "id": "b2",
+            "kind": "formula"
+          },
+          " …①"
+        ],
+        [
+          "角の二等分線の定義より",
+          "、",
+          {
+            "a": "∠BAD＝∠CAD",
+            "h": "頂点 A にできる2つの角です。",
+            "id": "b4",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          {
+            "a": "三角形の内角の和は180°だから",
+            "h": "両方の三角形で、すでに2組の角が等しいことを示しています。",
+            "id": "b5",
+            "kind": "reason"
+          },
+          "、①、②より、",
+          {
+            "a": "∠ADB＝∠ADC",
+            "h": "それぞれの三角形で、180°から残りの2角の和を引きます。",
+            "id": "b6",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          {
+            "a": "共通な辺だから",
+            "h": "AD はどちらの三角形にも含まれています。",
+            "id": "b7",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "AD＝AD",
+            "h": "2つの三角形に共通する辺です。",
+            "id": "b8",
+            "kind": "formula"
+          },
+          " …④"
+        ],
+        [
+          "②、③、④より、",
+          {
+            "a": "1組の辺とその両端の角がそれぞれ等しい",
+            "h": "辺 AD と、その両端 A、D の角がそれぞれ等しい。",
+            "id": "b9",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "a": "△ABD≡△ACD",
+            "h": "A↔A、B↔C、D↔D の順に対応します。",
+            "id": "b10",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "a": "合同な図形の対応する辺は等しいから",
+            "h": "合同な三角形の対応する辺の長さに注目します。",
+            "id": "b11",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "a": "AB＝AC",
+            "h": "頂点 A と B を結ぶ辺に対応するのは A と C を結ぶ辺です。",
+            "id": "b12",
+            "kind": "formula"
+          },
+          "。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b2",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9",
+            "b10",
+            "b11",
+            "b12"
+          ],
+          "words": [
+            "仮定より",
+            "∠ABD＝∠ACD",
+            "角の二等分線の定義より",
+            "∠BAD＝∠CAD",
+            "三角形の内角の和は180°だから",
+            "∠ADB＝∠ADC",
+            "共通な辺だから",
+            "AD＝AD",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "△ABD≡△ACD",
+            "合同な図形の対応する辺は等しいから",
+            "AB＝AC",
+            "3組の辺がそれぞれ等しい",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "対頂角は等しいから",
+            "∠ABD＝∠CAD",
+            "BD＝CD",
+            "AD＝BD",
+            "∠ADB＝∠BAD",
+            "△ABD≡△CAD"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b2",
+            "b6",
+            "b8",
+            "b9",
+            "b11",
+            "b4"
+          ],
+          "words": [
+            "∠ABD＝∠ACD",
+            "角の二等分線の定義より",
+            "∠ADB＝∠ADC",
+            "AD＝AD",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する辺は等しいから",
+            "3組の辺がそれぞれ等しい",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "対頂角は等しいから",
+            "∠ABD＝∠CAD",
+            "BD＝CD",
+            "AD＝BD",
+            "∠ADB＝∠BAD",
+            "△ABD≡△CAD",
+            "∠BAD＝∠CAD"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    259,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    259,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "point",
+                "pts": [
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    259,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    259,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    259,
+                    181
+                  ],
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:2",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    181
+                  ],
+                  [
+                    81,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    181
+                  ],
+                  [
+                    259,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "6:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    81,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    259,
+                    181
+                  ],
+                  [
+                    170,
+                    181
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "7:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    81,
+                    181
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    170,
+                    27
+                  ],
+                  [
+                    259,
+                    181
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "p09",
+      "number": 11,
+      "revision": 4,
+      "status": "published",
+      "title": "線分の長さの加法と合同",
+      "problem": "直線上に4点 A、B、C、D がこの順に並んでいる。直線 AD を境として、その両側に点 P、Q をそれぞれとる。AB＝CD、PB＝QC、∠PBD＝∠QCA である。",
+      "goal": "PD＝QA を証明しよう。",
+      "fig": "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 340 205\" role=\"img\" aria-label=\"問題の図形\">\u003cpolygon class=\"tri1\" points=\"115,17 144,94 294,94\"/>\u003cpolygon opacity=\"1\" class=\"tri2\" points=\"275,171 246,94 96,94\"/>\u003cline class=\"line\" x1=\"115\" y1=\"17\" x2=\"144\" y2=\"94\" />\u003cline class=\"line\" x1=\"144\" y1=\"94\" x2=\"294\" y2=\"94\" />\u003cline class=\"line\" x1=\"294\" y1=\"94\" x2=\"115\" y2=\"17\" />\u003cline class=\"line\" x1=\"275\" y1=\"171\" x2=\"246\" y2=\"94\" />\u003cline class=\"line\" x1=\"246\" y1=\"94\" x2=\"96\" y2=\"94\" />\u003cline class=\"line\" x1=\"96\" y1=\"94\" x2=\"275\" y2=\"171\" />\u003cline class=\"mark\" x1=\"135.115\" y1=\"53.385\" x2=\"123.885\" y2=\"57.615\" />\u003cline class=\"mark\" x1=\"254.885\" y1=\"134.615\" x2=\"266.115\" y2=\"130.385\" />\u003cline class=\"mark\" x1=\"267.45\" y1=\"88.9\" x2=\"267.45\" y2=\"99.1\" />\u003cline class=\"mark\" x1=\"272.55\" y1=\"88.9\" x2=\"272.55\" y2=\"99.1\" />\u003cline class=\"mark\" x1=\"127.05\" y1=\"99.1\" x2=\"127.05\" y2=\"88.9\" />\u003cline class=\"mark\" x1=\"121.95\" y1=\"99.1\" x2=\"121.95\" y2=\"88.9\" />\u003cpath class=\"mark\" d=\"M137.832,77.623 A17.5 17.5 0 0 1 161.5,94\"/>\u003cpath class=\"mark\" d=\"M252.168,110.377 A17.5 17.5 0 0 1 228.5,94\"/>\u003ctext transform=\"translate(96 22) scale(1) translate(-96 -22)\" x=\"96\" y=\"22\">P\u003c/text>\u003ctext transform=\"translate(139 111) scale(1) translate(-139 -111)\" x=\"139\" y=\"111\">B\u003c/text>\u003ctext transform=\"translate(308 99) scale(1) translate(-308 -99)\" x=\"308\" y=\"99\">D\u003c/text>\u003ctext transform=\"translate(148 98) scale(0.571) translate(-148 -98)\" x=\"148\" y=\"98\">・\u003c/text>\u003ctext transform=\"translate(286 178) scale(1) translate(-286 -178)\" x=\"286\" y=\"178\">Q\u003c/text>\u003ctext transform=\"translate(236 89) scale(1) translate(-236 -89)\" x=\"236\" y=\"89\">C\u003c/text>\u003ctext transform=\"translate(77 98) scale(1) translate(-77 -98)\" x=\"77\" y=\"98\">A\u003c/text>\u003c/svg>",
+      "lines": [
+        [
+          "△PBD と △QCA において、"
+        ],
+        [
+          {
+            "id": "b1",
+            "a": "仮定より",
+            "h": "問題文に与えられた条件です。",
+            "kind": "reason"
+          },
+          "、PB＝QC …①"
+        ],
+        [
+          "また、AB＝CD だから、"
+        ],
+        [
+          {
+            "id": "b3",
+            "a": "AB＋BC＝CD＋BC",
+            "h": "等しい線分の長さに BC を加えます。",
+            "kind": "formula"
+          }
+        ],
+        [
+          "したがって、",
+          {
+            "id": "b4",
+            "a": "BD＝CA",
+            "h": "BD＝BC＋CD、CA＝CB＋BA です。",
+            "kind": "formula"
+          },
+          " …②"
+        ],
+        [
+          "仮定より、",
+          {
+            "id": "b5",
+            "a": "∠PBD＝∠QCA",
+            "h": "①と②の辺に挟まれた角です。",
+            "kind": "formula"
+          },
+          " …③"
+        ],
+        [
+          "①、②、③より、",
+          {
+            "id": "b6",
+            "a": "2組の辺とその間の角がそれぞれ等しい",
+            "h": "2組の辺と、その間の角が等しいです。",
+            "kind": "reason"
+          },
+          "ので、",
+          {
+            "id": "b7",
+            "a": "△PBD≡△QCA",
+            "h": "P↔Q、B↔C、D↔A の順です。",
+            "kind": "formula"
+          },
+          "。"
+        ],
+        [
+          {
+            "id": "b8",
+            "a": "合同な図形の対応する辺は等しいから",
+            "h": "合同から対応する辺の等しさを導きます。",
+            "kind": "reason"
+          },
+          "、",
+          {
+            "id": "b9",
+            "a": "PD＝QA",
+            "h": "P と D に対応する頂点は Q と A です。",
+            "kind": "formula"
+          },
+          "。"
+        ]
+      ],
+      "levels": {
+        "hard": {
+          "blanks": [
+            "b1",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7",
+            "b8",
+            "b9"
+          ],
+          "words": [
+            "仮定より",
+            "PB＝QC",
+            "AB＋BC＝CD＋BC",
+            "BD＝CA",
+            "∠PBD＝∠QCA",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "△PBD≡△QCA",
+            "合同な図形の対応する辺は等しいから",
+            "PD＝QA",
+            "3組の辺がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "対頂角は等しいから",
+            "BD＝CB",
+            "△PBD≡△QAC",
+            "∠PBD＝∠ACQ"
+          ]
+        },
+        "easy": {
+          "blanks": [
+            "b1",
+            "b4",
+            "b6",
+            "b7",
+            "b8"
+          ],
+          "words": [
+            "PB＝QC",
+            "BD＝CA",
+            "2組の辺とその間の角がそれぞれ等しい",
+            "△PBD≡△QCA",
+            "合同な図形の対応する辺は等しいから",
+            "3組の辺がそれぞれ等しい",
+            "1組の辺とその両端の角がそれぞれ等しい",
+            "合同な図形の対応する角は等しいから",
+            "対頂角は等しいから",
+            "BD＝CB",
+            "△PBD≡△QAC",
+            "∠PBD＝∠ACQ",
+            "仮定より"
+          ]
+        }
+      },
+      "figureLinks": {
+        "version": 1,
+        "style": {
+          "color": "#2563eb",
+          "second": "#d97706",
+          "width": 3,
+          "opacity": 0.88,
+          "fill": 0.14
+        },
+        "items": [
+          {
+            "key": "0:0",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    115,
+                    17
+                  ],
+                  [
+                    144,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    275,
+                    171
+                  ],
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    96,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "1:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    115,
+                    17
+                  ],
+                  [
+                    144,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    275,
+                    171
+                  ],
+                  [
+                    246,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "2:0",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    96,
+                    94
+                  ],
+                  [
+                    144,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "3:0",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    96,
+                    94
+                  ],
+                  [
+                    144,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    144,
+                    94
+                  ],
+                  [
+                    246,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "4:1",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    144,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    96,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "5:1",
+            "shapes": [
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    115,
+                    17
+                  ],
+                  [
+                    144,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "angle",
+                "pts": [
+                  [
+                    275,
+                    171
+                  ],
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    96,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "6:3",
+            "shapes": [
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    115,
+                    17
+                  ],
+                  [
+                    144,
+                    94
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "triangle",
+                "pts": [
+                  [
+                    275,
+                    171
+                  ],
+                  [
+                    246,
+                    94
+                  ],
+                  [
+                    96,
+                    94
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "key": "7:2",
+            "shapes": [
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    115,
+                    17
+                  ],
+                  [
+                    294,
+                    94
+                  ]
+                ]
+              },
+              {
+                "kind": "edge",
+                "pts": [
+                  [
+                    275,
+                    171
+                  ],
+                  [
+                    96,
+                    94
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
+</script><script>
+(async()=>{
+"use strict";
+
+const fallback=JSON.parse(document.getElementById('offline-data').textContent);
+const data=location.protocol==='file:'?fallback:await fetch('./problems.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('問題データを取得できません');return r.json()});
+if(data.schemaVersion!==1||!Array.isArray(data.problems))throw Error('問題データの形式が違います');
+const allProblems=data.problems.filter(p=>p.status==='published');
+const reasonWords=new Set(data.reasonMaster);
+for(const p of allProblems)for(const s of p.lines.flat())if(typeof s==='object'&&s.kind==='reason')reasonWords.add(s.a);
+function makeProblems(level){return allProblems.map(p=>({...p,lines:p.lines.map(l=>l.map(s=>typeof s==='string'||p.levels[level].blanks.includes(s.id)?s:s.a)),words:p.levels[level].words}))}
+const problems=makeProblems('hard');
+
+function showHome(noticesOnly=false){$('app').hidden=true;document.body.classList.remove('study241');$('home').hidden=false;$('noticePage').hidden=!noticesOnly;$('problemList').hidden=noticesOnly;$('homeNotices').hidden=noticesOnly;$('noticeBtn').hidden=noticesOnly;window.scrollTo(0,0);
+ const cards=$('cards');cards.replaceChildren();
+ for(const [i,p] of problems.entries()){const b=document.createElement('button');b.className='problem-card';const h=document.createElement('strong');h.textContent='問題'+p.number+'　'+p.title;const g=document.createElement('span');g.className='card-goal';g.textContent=p.goal;const c=document.createElement('small');c.textContent=(states[i].cleared||easyStates[i].cleared?'クリア済み · ':'')+'発展 '+states[i].slots.length+'空欄 ／ 基本 '+easyStates[i].slots.length+'空欄';b.append(h,g,c);b.onclick=()=>goto(i);cards.append(b)}
+ if(!problems.length)cards.textContent='現在公開中の問題はありません。';
+ const ns=[...data.notices].sort((a,b)=>b.date.localeCompare(a.date));
+ function notice(n){const e=document.createElement('article');e.className='notice-item';const d=document.createElement('div');d.className='notice-date';d.textContent=n.date;const t=document.createElement('strong');t.textContent=n.title;const p=document.createElement('p');p.textContent=n.body;e.append(d,t,p);return e}
+ $('latestNotice').replaceChildren(...ns.slice(0,1).map(notice));$('notices').replaceChildren(...ns.map(notice));if(!ns.length){$('latestNotice').textContent=$('notices').textContent='お知らせはありません。'}
+}
+
+const kind=word=>reasonWords.has(word)?'reason':'formula';const kindLabel=word=>kind(word)==='reason'?'根拠':'式';
+const reasonOrder=data.reasonMaster;
+const formulaGroup=w=>w.startsWith('△')?3:w.includes('∥')||w.includes('⊥')?4:w.includes('∠')?1:/[A-Zℓm]/.test(w)?0:2;
+const compareWords=(a,b)=>{const ka=kind(a),kb=kind(b);if(ka!==kb)return ka==='reason'?-1:1;if(ka==='reason'){const ra=reasonOrder.indexOf(a),rb=reasonOrder.indexOf(b);return (ra<0?999:ra)-(rb<0?999:rb)||a.localeCompare(b,'ja')}return formulaGroup(a)-formulaGroup(b)||a.localeCompare(b,'ja',{numeric:true})};
+const accepts=(s,i,v)=>Boolean(s.slots[i]&&typeof v==='string'&&kind(s.slots[i].a)===kind(v));
+function applyPlacement(s,i,v,from=null){
+  if(!accepts(s,i,v))return false;
+  if(from!==null&&s.values[from]!==v)return false;
+  if(from===i)return true;
+  if(from!==null)s.values[from]=s.values[i]; // same-kind move, or swap if occupied
+  s.values[i]=v;s.checked=false;return true;
+}
+function clearPlacement(s,i){if(!s.slots[i]||s.values[i]===null)return false;s.values[i]=null;s.checked=false;return true;}
+const easyProblems=makeProblems('easy');
+const $=id=>document.getElementById(id);let idx=0,level='hard',selected=null,active=null,drag=null;const makeStates=ps=>ps.map(p=>{const slots=p.lines.flat().filter(x=>typeof x==='object');const pool=[...new Set(p.words)];pool.sort(compareWords);return{slots,pool,values:slots.map(()=>null),checked:false,cleared:false}});const states=makeStates(problems),easyStates=makeStates(easyProblems);const state=()=> (level==='easy'?easyStates:states)[idx];const currentProblem=()=> (level==='easy'?easyProblems:problems)[idx];
+// v0.21: UI-only disclosure gate. No hidden/wrong answer link is rendered.
+const link22NS='http://www.w3.org/2000/svg',link22Counts={point:1,edge:2,angle:3,triangle:3};
+let link22Active=new Set(),link22Reverse=false,link22HintNote='';
+function link22Eligible(part,slot,s){
+ return typeof part==='string'||(slot===null&&part&&typeof part==='object')||(Number.isInteger(slot)&&s.checked===true&&s.values[slot]===s.slots[slot]?.a);
+}
+function link22Entries(p,s){
+ const out=[],meta=p.figureLinks;if(meta?.version!==1||!Array.isArray(meta.items))return out;
+ const index=new Map();let k=0;
+ p.lines.forEach((row,i)=>row.forEach((part,j)=>{const slot=typeof part==='object'&&p.levels[level].blanks.includes(part.id)?k++:null;if(link22Eligible(part,slot,s))index.set(i+':'+j,{slot,row:i})}));
+ for(const item of meta.items){if(!index.has(item?.key)||!Array.isArray(item.shapes))continue;
+  const shapes=item.shapes.filter(a=>Object.hasOwn(link22Counts,a?.kind)&&Array.isArray(a.pts)&&a.pts.length===link22Counts[a.kind]&&a.pts.every(x=>Array.isArray(x)&&x.length===2&&x.every(Number.isFinite)));
+  if(shapes.length)out.push({key:item.key,...index.get(item.key),shapes});
+ }return out;
+}
+function link22Style(s){const d={color:'#087e9e',second:'#b55217',width:4,opacity:.85,fill:.12};for(const k of ['color','second'])if(/^#[a-f0-9]{6}$/i.test(s?.[k]||''))d[k]=s[k];for(const [k,min,max] of [['width',1,10],['opacity',.1,1],['fill',0,.5]])if(Number.isFinite(s?.[k]))d[k]=Math.max(min,Math.min(max,s[k]));return d}
+function link22Arc(pts){const [a,b,c]=pts,ux=a[0]-b[0],uy=a[1]-b[1],vx=c[0]-b[0],vy=c[1]-b[1],l=Math.hypot(ux,uy),m=Math.hypot(vx,vy),r=Math.min(25,l*.32,m*.32);if(r<.1||Math.abs(ux*vy-uy*vx)<.001)return null;return 'M'+[b[0]+ux/l*r,b[1]+uy/l*r].join(' ')+' A'+r+' '+r+' 0 0 '+(ux*vy-uy*vx>0?1:0)+' '+[b[0]+vx/m*r,b[1]+vy/m*r].join(' ')}
+function link22Element(a){let el,pts=a.pts;if(a.kind==='point'){el=document.createElementNS(link22NS,'circle');el.setAttribute('cx',pts[0][0]);el.setAttribute('cy',pts[0][1]);el.setAttribute('r',6)}
+ else if(a.kind==='angle'){const d=link22Arc(pts);if(!d)return null;el=document.createElementNS(link22NS,'path');el.setAttribute('d',d)}
+ else{el=document.createElementNS(link22NS,a.kind==='triangle'?'polygon':'polyline');el.setAttribute('points',pts.map(x=>x.join(',')).join(' '))}return el}
+function link22Signature(a){return a.kind+':'+JSON.stringify(a.kind==='edge'||a.kind==='triangle'?[...a.pts].sort((u,v)=>u[0]-v[0]||u[1]-v[1]):a.kind==='angle'?[a.pts[1],...[a.pts[0],a.pts[2]].sort((u,v)=>u[0]-v[0]||u[1]-v[1])]:a.pts)}
+function link22Select(keys,fromFigure=false){link22Active=new Set(keys);link22HintNote='';link22Refresh();if(fromFigure){const node=[...$('proof').querySelectorAll('[data-link22]')].find(n=>link22Active.has(n.dataset.link22));node?.scrollIntoView({block:'nearest',inline:'nearest'})}}
+function link22Refresh(){
+ const p=allProblems[idx],s=state(),entries=link22Entries(p,s),allowed=new Map(entries.map(x=>[x.key,x]));
+ link22Active=new Set([...link22Active].filter(k=>allowed.has(k)));
+ for(const n of $('proof').querySelectorAll('[data-link22]')){const valid=allowed.has(n.dataset.link22);n.classList.toggle('proof-link-available',valid);n.classList.toggle('proof-link-selected',valid&&link22Active.has(n.dataset.link22));if(n.tagName!=='BUTTON'){if(valid){n.tabIndex=0;n.setAttribute('role','button')}else{n.removeAttribute('tabindex');n.removeAttribute('role')}}}
+ const svg=$('figure').querySelector('svg');if(svg){svg.querySelector('[data-link22-overlay]')?.remove();const g=document.createElementNS(link22NS,'g');g.setAttribute('data-link22-overlay','');g.setAttribute('aria-hidden','true');const style=link22Style(p.figureLinks?.style);
+ for(const e of entries.filter(x=>link22Active.has(x.key)))e.shapes.forEach((a,i)=>{const el=link22Element(a);if(!el)return;el.setAttribute('stroke',i%2?style.second:style.color);el.setAttribute('stroke-width',style.width);el.setAttribute('stroke-opacity',style.opacity);el.setAttribute('fill',a.kind==='triangle'?style.color:'none');el.setAttribute('fill-opacity',style.fill);el.setAttribute('stroke-linejoin','round');el.setAttribute('stroke-linecap','round');el.style.pointerEvents='none';g.append(el)});
+ if(link22Reverse){const groups=new Map();for(const e of entries)for(const a of e.shapes){let sig=link22Signature(a);if(!groups.has(sig))groups.set(sig,{a,keys:new Set()});groups.get(sig).keys.add(e.key)}
+ for(const {a,keys} of [...groups.values()].sort((x,y)=>({triangle:0,edge:1,angle:2,point:3}[x.a.kind]-{triangle:0,edge:1,angle:2,point:3}[y.a.kind]))){const el=link22Element(a);if(!el)continue;el.setAttribute('stroke','transparent');el.setAttribute('stroke-width',Math.max(18,style.width+8));el.setAttribute('vector-effect','non-scaling-stroke');el.setAttribute('fill','none');el.style.pointerEvents='stroke';el.style.cursor='pointer';el.addEventListener('click',ev=>{ev.stopPropagation();if(drag?.started||suppressClick||zoomSuppress241||selected!==null)return;link22Select(keys,true)});g.append(el)}}
+ svg.append(g)}
+ $('link22Controls').hidden=!p.figureLinks?.items?.length;$('link22Reverse').setAttribute('aria-pressed',String(link22Reverse));$('link22Reverse').textContent=link22Reverse?'図から探す：ON':'図から探す：OFF';
+ $('link22Status').textContent=link22HintNote||(link22Active.size?'証明と図の対応を強調中':link22Reverse?'図の辺・角・点をタップ':'下線のある証明をタップ');
+}
+function link22Bind(n,key){n.dataset.link22=key;if(n.tagName!=='BUTTON')n.addEventListener('click',()=>{if(!suppressClick&&selected===null&&link22Entries(allProblems[idx],state()).some(e=>e.key===key)){link22Select(link22Active.has(key)?[]:[key]);if(link22Active.size)revealFigure24()}});if(n.tagName!=='BUTTON')n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();n.click()}})}
+function link22Hint(i){const p=allProblems[idx],s=state(),row= currentProblem().lines.findIndex(l=>l.includes(s.slots[i]));const has=link22Entries(p,s).filter(e=>e.row===row&&(e.slot===null||e.slot===i));link22Active=new Set(has.map(e=>e.key));link22HintNote=has.length?'ヒント：この行の表示済み部分を強調':'ヒント：未解答の図形は強調しません';link22Refresh()}
+$('link22Reverse').onclick=()=>{link22Reverse=!link22Reverse;if(link22Reverse){selected=null;active=null;bankFilter24='auto';update()}else link22Refresh()};$('link22Clear').onclick=()=>link22Select([]);
+
+let bankFilter24='auto';
+const clamp241=(v,a,b)=>Math.min(b,Math.max(a,v));
+const orient241=()=> (innerWidth>=768&&innerHeight>=540?'tablet':'phone')+'-'+(innerWidth>=innerHeight?'land':'port');
+const default241=()=>({left:40,upper:48,auto:true,density:'auto',font:100});
+function sanitize241(x){const d=default241();if(!x||typeof x!=='object')return d;return {left:Number.isFinite(x.left)?clamp241(x.left,30,60):d.left,upper:Number.isFinite(x.upper)?clamp241(x.upper,25,70):d.upper,auto:typeof x.auto==='boolean'?x.auto:true,density:['auto','compact','normal','roomy'].includes(x.density)?x.density:'auto',font:Number.isFinite(x.font)?clamp241(x.font,90,130):100}}
+let prefKey241=orient241(),prefs241=readPrefs241();
+function readPrefs241(){try{return sanitize241(JSON.parse(localStorage.getItem('proof-lab-ui241-'+prefKey241)))}catch{return default241()}}
+function savePrefs241(){try{localStorage.setItem('proof-lab-ui241-'+prefKey241,JSON.stringify(prefs241))}catch{}}
+function applyPrefs241(){const app=$('app');app.style.setProperty('--left',prefs241.left+'%');app.style.setProperty('--upper',prefs241.upper+'%');app.style.setProperty('--font',prefs241.font/100);$('auto241').checked=prefs241.auto;$('density241').value=prefs241.density;$('size241').value=prefs241.font;$('sizeOut241').textContent=prefs241.font+'%';$('left241').value=prefs241.left;$('upper241').value=prefs241.upper;$('splitLR241').setAttribute('aria-valuenow',Math.round(prefs241.left));$('splitUD241').setAttribute('aria-valuenow',Math.round(prefs241.upper));fit241()}
+function fit241(){if($('app').hidden)return;const app=$('app');const d=prefs241.density;app.dataset.density=d==='auto'?'normal':d;const proof=$('proofScroll241');if(d==='auto'&&(proof.scrollHeight>proof.clientHeight+2||innerHeight<680))app.dataset.density='compact';const wide=$('actions241').clientWidth>=560;$('actions241').classList.toggle('wide241',wide);document.querySelectorAll('.narrow241').forEach(n=>n.hidden=wide)}
+const ro241=typeof ResizeObserver==='function'?new ResizeObserver(()=>{fit241();if(!$('hintBubble241').hidden)hideHint241()}):null;ro241?.observe($('actions241'));ro241?.observe($('grid241'));
+window.addEventListener('resize',()=>{const k=orient241();if(k!==prefKey241){prefKey241=k;prefs241=readPrefs241()}applyPrefs241();hideHint241()});
+function changePref241(k,v){prefs241=sanitize241({...prefs241,[k]:v});savePrefs241();applyPrefs241()}
+$('auto241').onchange=e=>changePref241('auto',e.target.checked);$('density241').onchange=e=>changePref241('density',e.target.value);$('size241').oninput=e=>changePref241('font',Number(e.target.value));$('left241').oninput=e=>changePref241('left',Number(e.target.value));$('upper241').oninput=e=>changePref241('upper',Number(e.target.value));
+$('defaults241').onclick=()=>{prefs241=default241();savePrefs241();applyPrefs241()};$('resetLayout241').onclick=()=>{prefs241.left=40;prefs241.upper=48;savePrefs241();applyPrefs241();closeMenu241()};
+function bindSplit241(id,key,vertical){const el=$(id);let pointer=null;const set=e=>{const r=$('grid241').getBoundingClientRect();const v=vertical?100*(e.clientY-r.top)/(r.height-14):100*(e.clientX-r.left)/(r.width-14);prefs241[key]=clamp241(v,key==='left'?30:25,key==='left'?60:70);applyPrefs241()};el.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;pointer=e.pointerId;el.setPointerCapture(pointer);e.preventDefault()};el.onpointermove=e=>{if(pointer===e.pointerId)set(e)};el.onpointerup=e=>{if(pointer===e.pointerId){set(e);pointer=null;savePrefs241()}};el.onpointercancel=()=>{pointer=null;savePrefs241()};el.onkeydown=e=>{const inc=vertical?['ArrowUp','ArrowDown']:['ArrowLeft','ArrowRight'];if(inc.includes(e.key)){e.preventDefault();changePref241(key,prefs241[key]+(e.key===inc[0]?-2:2))}}}
+bindSplit241('splitLR241','left',false);bindSplit241('splitUD241','upper',true);
+function nextBlank241(s,i){for(let j=i+1;j<s.values.length;j++)if(s.values[j]===null)return j;for(let j=0;j<=i&&j<s.values.length;j++)if(s.values[j]===null)return j;return null}
+function focusSlot241(i){document.querySelector('.slot[data-i="'+i+'"]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+function refresh24(){const s=state(),filter=bankFilter24==='auto'?(active===null?'all':kind(s.slots[active].a)):bankFilter24;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===bankFilter24)));document.querySelectorAll('.word-group').forEach(g=>{g.hidden=filter!=='all'&&g.querySelector('h3').dataset.kind!==filter});document.querySelectorAll('.slot').forEach(b=>{const i=Number(b.dataset.i);b.classList.toggle('compatible',selected!==null&&accepts(s,i,selected));b.classList.toggle('incompatible',selected!==null&&!accepts(s,i,selected))});$('selection24').textContent=selected!==null?'選択：'+selected:active!==null?'空欄 '+(active+1)+' · '+kindLabel(s.slots[active].a):'';if($('chips').dataset.filter!==filter){$('chips').dataset.filter=filter;$('chips').scrollTop=0}}
+function setBank24(f){bankFilter24=f;refresh24()}
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>setBank24(b.dataset.filter));
+function status241(){const s=state(),filled=s.values.filter(v=>v!==null).length;let m='入力 '+filled+'/'+s.slots.length;if(s.checked){const n=s.values.filter((v,i)=>v===s.slots[i].a).length;m+=' · 正解 '+n+' / 誤答 '+(filled-n)+' / 未入力 '+(s.slots.length-filled)}$('message').textContent=m;$('message').title=m;$('undo241').disabled=!s.undo241}
+function closeMenu241(){$('menu241').hidden=true;$('more241').setAttribute('aria-expanded','false')}
+$('more241').onclick=()=>{const show=$('menu241').hidden;$('menu241').hidden=!show;$('more241').setAttribute('aria-expanded',String(show))};
+document.addEventListener('click',e=>{if(!e.target.closest('#menu241,#more241'))closeMenu241()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeMenu241();hideHint241()}});
+$('resetMenu241').onclick=()=>{closeMenu241();$('reset').click()};$('solutionMenu241').onclick=()=>{closeMenu241();$('solution').click()};$('reviewMenu241').onclick=()=>{closeMenu241();$('review241').click()};
+$('review241').onclick=()=>$('reviewDialog241').showModal();$('settings241').onclick=()=>{closeMenu241();applyPrefs241();$('settingsDialog241').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('celebrateClose241').onclick=()=>$('celebrate241').hidden=true;$('celebrateNext241').onclick=()=>goto(idx+1);
+function showFigure24(show){$('app').classList.toggle('figure24-hidden',!show);$('figure24').textContent=show?'図を隠す':'図を表示';fit241()}
+$('figure24').onclick=()=>{showFigure24($('app').classList.contains('figure24-hidden'));closeMenu241()};
+function revealFigure24(){if($('app').classList.contains('figure24-hidden'))showFigure24(true)}
+$('fold241').onclick=()=>{const q=document.querySelector('.question241');q.classList.toggle('collapsed');$('fold241').textContent=q.classList.contains('collapsed')?'全文表示':'折りたたむ';fit241()};
+let hintTarget241=null;function hideHint241(){hintTarget241=null;$('hintBubble241').hidden=true}
+$('hintClose241').onclick=hideHint241;
+$('proofScroll241').addEventListener('scroll',()=>{if(hintTarget241!==null){const slot=document.querySelector('.slot[data-i="'+hintTarget241+'"]'),r=slot?.getBoundingClientRect(),p=$('proofScroll241').getBoundingClientRect();if(!r||r.bottom<p.top||r.top>p.bottom)hideHint241();else showHint241(hintTarget241)}});
+function showHint241(i){hintTarget241=i;const slot=document.querySelector('.slot[data-i="'+i+'"]');if(!slot)return;const bubble=$('hintBubble241');$('hintText241').textContent=state().slots[i].h||'表示されている条件と図を見直しましょう。';bubble.hidden=false;const r=slot.getBoundingClientRect(),p=$('proofPanel').getBoundingClientRect(),fixed=getComputedStyle(bubble).position==='fixed',originX=fixed?0:p.left,originY=fixed?0:p.top,w=fixed?innerWidth:p.width,h=fixed?innerHeight:p.height;let x=clamp241(r.left-originX,5,Math.max(5,w-bubble.offsetWidth-5)),y=r.bottom-originY+5;if(y+bubble.offsetHeight>h-50)y=Math.max(5,r.top-originY-bubble.offsetHeight-5);bubble.style.left=x+'px';bubble.style.top=y+'px'}
+let zoomBase241=null,zoomView241=null,zoomPoints241=new Map(),pinch241=null,pan241=null,zoomSuppress241=false;
+function resetZoom241(){const svg=$('figure').querySelector('svg');zoomBase241=svg&&svg.viewBox.baseVal.width>0?[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.width,svg.viewBox.baseVal.height]:null;zoomView241=zoomBase241?.slice()??null;zoomPoints241.clear();pinch241=null;pan241=null;zoomSuppress241=false;$('zoom241').textContent='拡大'}
+function zoomSet241(v){if(!zoomBase241)return;const [bx,by,bw,bh]=zoomBase241;const w=clamp241(v[2],bw/4,bw),h=w*bh/bw;zoomView241=[clamp241(v[0],bx,bx+bw-w),clamp241(v[1],by,by+bh-h),w,h];$('figure').querySelector('svg')?.setAttribute('viewBox',zoomView241.join(' '));$('zoom241').textContent=w<bw-.1?'元に戻す':'拡大'}
+$('zoom241').onclick=()=>{if(!zoomBase241)return;const [x,y,w,h]=zoomBase241;zoomSet241(zoomView241[2]<w-.1?zoomBase241:[x+w/4,y+h/4,w/2,h/2])};
+const fig241=$('figure');const dist241=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+fig241.addEventListener('pointerdown',e=>{if(!zoomBase241||e.pointerType==='mouse'&&e.button!==0)return;zoomPoints241.set(e.pointerId,{x:e.clientX,y:e.clientY});if(zoomPoints241.size===2){const [a,b]=[...zoomPoints241.values()];pinch241={dist:Math.max(1,dist241(a,b)),view:zoomView241.slice()};pan241=null;zoomSuppress241=true;for(const id of zoomPoints241.keys())try{fig241.setPointerCapture(id)}catch{}}else if(zoomView241[2]<zoomBase241[2]-.1)pan241={id:e.pointerId,x:e.clientX,y:e.clientY,view:zoomView241.slice()}});
+fig241.addEventListener('pointermove',e=>{if(!zoomPoints241.has(e.pointerId))return;zoomPoints241.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch241&&zoomPoints241.size===2){const [a,b]=[...zoomPoints241.values()],v=pinch241.view,f=pinch241.dist/Math.max(1,dist241(a,b)),w=v[2]*f,h=v[3]*f;zoomSet241([v[0]+(v[2]-w)/2,v[1]+(v[3]-h)/2,w,h]);e.preventDefault()}else if(pan241?.id===e.pointerId&&Math.hypot(e.clientX-pan241.x,e.clientY-pan241.y)>6){zoomSuppress241=true;try{fig241.setPointerCapture(e.pointerId)}catch{}const v=pan241.view,r=fig241.getBoundingClientRect(),scale=Math.max(v[2]/Math.max(1,r.width),v[3]/Math.max(1,r.height));zoomSet241([v[0]-(e.clientX-pan241.x)*scale,v[1]-(e.clientY-pan241.y)*scale,v[2],v[3]]);e.preventDefault()}});
+function zoomEnd241(e){zoomPoints241.delete(e.pointerId);if(zoomPoints241.size<2)pinch241=null;if(!zoomPoints241.size){pan241=null;setTimeout(()=>zoomSuppress241=false,180)}}
+fig241.addEventListener('pointerup',zoomEnd241);fig241.addEventListener('pointercancel',zoomEnd241);fig241.addEventListener('click',e=>{if(!zoomSuppress241&&!link22Reverse&&!e.target.closest('[data-link22-overlay]'))$('zoom241').click()});
+function render(){bankFilter24='auto';hideHint241();$('celebrate241').hidden=true;link22Active.clear();link22Reverse=false;link22HintNote="";const p=currentProblem(),s=state();$('proofScroll241').scrollTop=0;document.querySelector('.figure-panel').scrollTop=0;$('level').value=level;$('title').textContent=p.title;$('problem').textContent=p.problem;$('goal').textContent=p.goal;$('figure').innerHTML=p.fig;resetZoom241();$('fold241').hidden=p.problem.length<65;document.querySelector('.question241').classList.remove('collapsed');$('fold241').textContent='折りたたむ';$('picker').value=String(idx);$('prev').disabled=idx===0;$('next').disabled=idx===problems.length-1;$('proof').replaceChildren();let k=0;for(const [li,line] of p.lines.entries()){const para=document.createElement('p');for(const [pi,part] of line.entries()){const lk=li+':'+pi;if(typeof part==='string'){const n=document.createElement('span');n.textContent=part;link22Bind(n,lk);para.append(n);continue}const i=k++,b=document.createElement('button');b.type='button';b.className='slot';b.dataset.i=i;b.dataset.kind=kind(part.a);b.addEventListener('click',()=>{if(suppressClick)return;if(selected!==null)put(i,selected);else{active=active===i?null:i;bankFilter24='auto';hideHint241();update();inputNotice(active===null?'':'空欄 '+(i+1)+' に入れる語句を選んでください。');if(link22Entries(allProblems[idx],state()).some(e=>e.key===lk)){link22Select(link22Active.has(lk)?[]:[lk]);if(link22Active.size)revealFigure24()}}});b.addEventListener('pointerdown',e=>{const v=state().values[i];if(v!==null)startDrag(e,v,b,i)});b.addEventListener('keydown',e=>{if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();eraseSlot(i)}});link22Bind(b,lk);para.append(b)}$('proof').append(para)}$('chips').replaceChildren();$('chips').scrollTop=0;const groups={};for(const k of ['reason','formula']){const section=document.createElement('section');section.className='word-group';const heading=document.createElement('h3');heading.className='word-group-title';heading.dataset.kind=k;heading.textContent=k==='reason'?'根拠・性質・条件':'式・数値・結論';const items=document.createElement('div');items.className='word-group-items';section.append(heading,items);$('chips').append(section);groups[k]=items}for(const word of s.pool){const b=document.createElement('button');b.type='button';b.className='chip';b.dataset.kind=kind(word);b.dataset.label=kindLabel(word);b.textContent=word;b.dataset.word=word;if([...word].length>14)b.classList.add('long241');b.addEventListener('click',()=>{if(suppressClick){return}if(active!==null&&accepts(state(),active,word)){put(active,word)}else{selected=selected===word?null:word;active=null;update();$('message').textContent=selected?'入れたい空欄をタップしてください。':''}});b.addEventListener('pointerdown',e=>startDrag(e,word,b));groups[kind(word)].append(b)}$('message').textContent='';inputNotice('');$('model').textContent='';selected=null;active=prefs241.auto?nextBlank241(s,-1):null;update();requestAnimationFrame(fit241)}
+function update(){const s=state();document.querySelectorAll('.slot').forEach(b=>{const i=Number(b.dataset.i),v=s.values[i];b.textContent=v??`${kindLabel(s.slots[i].a)} ${i+1}`;b.className='slot'+(v?' filled':'')+(active===i?' active':'')+(s.checked?(v===null?' unanswered':v===s.slots[i].a?' correct':' wrong'):'');b.setAttribute('aria-label',`空欄 ${i+1} ${kindLabel(s.slots[i].a)} ${v??'未入力'}`)});document.querySelectorAll('.chip').forEach(b=>{b.classList.toggle('selected',b.dataset.word===selected);b.setAttribute('aria-pressed',String(b.dataset.word===selected));b.disabled=false});$('erase').disabled=active===null||s.values[active]===null;$('progress').textContent=`${s.values.filter(Boolean).length}/${s.slots.length} 入力`;$('count').textContent=`クリア ${states.filter((s,i)=>s.cleared||easyStates[i].cleared).length}/${problems.length}`;link22Refresh();refresh24();status241();}
+function inputNotice(t){$('inputStatus').textContent=t}
+function put(i,v,from=null){const s=state(),before=s.values.slice();if(!applyPlacement(s,i,v,from)){inputNotice('同じ色の空欄に入れてください。');return false}if(before.some((x,j)=>x!==s.values[j])){s.undo241=before;s.checked=false}selected=null;active=prefs241.auto?nextBlank241(s,i):null;bankFilter24='auto';hideHint241();$('celebrate241').hidden=true;inputNotice('');update();if(active!==null)focusSlot241(active);return true}
+function eraseSlot(i){const s=state(),before=s.values.slice();if(!clearPlacement(s,i))return false;s.undo241=before;selected=null;active=i;bankFilter24='auto';hideHint241();$('celebrate241').hidden=true;inputNotice('');update();return true}
+$('erase').onclick=()=>{if(active!==null)eraseSlot(active)};
+$('undo241').onclick=()=>{const s=state();if(!s.undo241)return;const old=s.undo241;s.undo241=null;s.values=old.slice();s.checked=false;selected=null;active=null;bankFilter24='auto';hideHint241();$('celebrate241').hidden=true;update();inputNotice('直前の入力操作を取り消しました。')};
+function goto(n){if(n<0||n>=problems.length)return;idx=n;level='hard';$('home').hidden=true;$('app').hidden=false;document.body.classList.add('study241');applyPrefs241();render();window.scrollTo(0,0)}
+$('picker').replaceChildren(...problems.map((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=`${p.number}. ${p.title}`;return o}));$('picker').onchange=e=>goto(Number(e.target.value));$('level').onchange=e=>{level=e.target.value;render()};$('prev').onclick=()=>goto(idx-1);$('next').onclick=()=>goto(idx+1);
+$('check').onclick=()=>{const s=state();s.checked=true;const n=s.values.filter((v,i)=>v===s.slots[i].a).length;if(n===s.slots.length){s.cleared=true;$('celebrate241').hidden=false;$('celebrateNext241').hidden=idx===problems.length-1;}else $('celebrate241').hidden=true;hideHint241();update()};
+$('hint').onclick=()=>{const s=state();const i=active??(s.checked?s.values.findIndex((v,j)=>v!==s.slots[j].a):s.values.findIndex(v=>v===null));const target=i>=0?i:0;if(!s.slots[target])return;active=target;selected=null;bankFilter24='auto';update();focusSlot241(target);link22Hint(target);if(link22Active.size)revealFigure24();showHint241(target)};
+$('reset').onclick=()=>{const s=state();if(!confirm('この問題の入力をやり直しますか？'))return;s.undo241=s.values.slice();s.values.fill(null);s.checked=false;render()};
+$('solution').onclick=()=>{if(!confirm('解答例を表示しますか？'))return;$('model').textContent='【解答例】\n'+allProblems[idx].lines.map(l=>l.map(p=>typeof p==='string'?p:p.a).join('')).join('\n');$('modelDialog241').showModal()};
+let suppressClick=false;function startDrag(e,word,b,from=null){if(!e.isPrimary||e.button!==0||drag)return;drag={id:e.pointerId,word,b,from,x:e.clientX,y:e.clientY,started:false,ghost:null,over:null,raf:null,touch:e.pointerType==='touch',at:performance.now(),scrolling:false,sy:e.clientY,panel:from===null?$('chips'):$('proofScroll241')};suppressClick=false;}
+function move(e){if(!drag||e.pointerId!==drag.id)return;const d=drag,dx=e.clientX-d.x,dy=e.clientY-d.y;if(d.scrolling){d.panel.scrollTop+=d.sy-e.clientY;d.sy=e.clientY;if(e.cancelable)e.preventDefault();return}if(!d.started){if(Math.hypot(dx,dy)<8)return;const r=d.panel.getBoundingClientRect();if(d.touch&&performance.now()-d.at<220&&Math.abs(dy)>Math.abs(dx)*1.3&&e.clientX>=r.left&&e.clientX<=r.right&&d.panel.scrollHeight>d.panel.clientHeight){d.scrolling=true;d.panel.scrollTop-=dy;d.sy=e.clientY;try{d.b.setPointerCapture(e.pointerId)}catch{}if(e.cancelable)e.preventDefault();return}d.started=true;document.body.classList.add('dragging');if(d.from!==null)d.b.classList.add('drag-source');d.ghost=document.createElement('div');d.ghost.className='ghost';d.ghost.dataset.kind=kind(d.word);d.ghost.textContent=d.word;document.body.append(d.ghost);try{d.b.setPointerCapture(e.pointerId)}catch{}}if(e.cancelable)e.preventDefault();d.cx=e.clientX;d.cy=e.clientY;paintDrag();if(d.raf===null)d.raf=requestAnimationFrame(autoScroll)}
+function paintDrag(){const d=drag;if(!d?.started)return;d.ghost.style.left=d.cx+'px';d.ghost.style.top=d.cy+'px';d.over?.classList.remove('over','over-invalid');d.over=document.elementFromPoint(d.cx,d.cy)?.closest('.slot')??null;if(d.over)d.over.classList.add(accepts(state(),Number(d.over.dataset.i),d.word)?'over':'over-invalid')}
+function scrollDrag(d){
+ for(const panel of [$('proofScroll241'),$('chips')]){
+  if(panel.scrollHeight<=panel.clientHeight||getComputedStyle(panel).overflowY==='visible')continue;
+  const r=panel.getBoundingClientRect();
+  if(d.cx>=r.left&&d.cx<=r.right&&d.cy>=r.top-10&&d.cy<=r.bottom+10){
+   if(d.cy<r.top+38)panel.scrollTop-=10;else if(d.cy>r.bottom-38)panel.scrollTop+=10;return;
+  }
+ }
+ 
+}
+function autoScroll(){const d=drag;if(!d?.started)return;scrollDrag(d);paintDrag();d.raf=requestAnimationFrame(autoScroll)}
+function end(e,cancel=false){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;if(d.scrolling){suppressClick=true;setTimeout(()=>suppressClick=false,150);return}if(!d.started)return;suppressClick=true;setTimeout(()=>suppressClick=false,100);if(d.raf!==null)cancelAnimationFrame(d.raf);d.ghost.remove();d.over?.classList.remove('over','over-invalid');d.b.classList.remove('drag-source');document.body.classList.remove('dragging');if(cancel)return;const target=document.elementFromPoint(e.clientX,e.clientY),b=target?.closest('.slot');if(b){put(Number(b.dataset.i),d.word,d.from)}else if(d.from!==null){if(target&&target.closest('#app')&&!target.closest('button,select,input,dialog,.divider241'))eraseSlot(d.from)}else{selected=d.word;active=null;update();inputNotice('同じ色の空欄をタップしてください。')}}
+window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',e=>end(e));window.addEventListener('pointercancel',e=>end(e,true));window.addEventListener('blur',()=>{if(drag)end({pointerId:drag.id},true)});window.addEventListener('resize',()=>{if(drag)end({pointerId:drag.id},true)});
+$('poolUp').onclick=()=>$('chips').scrollBy(0,-90);$('poolDown').onclick=()=>$('chips').scrollBy(0,90);$('rules').replaceChildren(...data.reasonMaster.map(v=>{const li=document.createElement('li');li.textContent=v;return li}));$('homeBtn').onclick=()=>showHome(false);$('noticeBtn').onclick=()=>showHome(true);$('backList').onclick=()=>showHome(false);showHome(false);
+})().catch(e=>{document.getElementById("loadError").textContent="読み込みに失敗しました。ページを再読み込みしてください。";console.error(e)});
+</script></body></html>
