@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "20261229-approved1229",
+  "releaseId": "20261229-approved1229-2",
   "studioVersion": "0.21",
   "appVersion": "0.21",
   "preparedOn": "2026-12-29",
-  "summary": "12月29日承認済み問題データ反映（v0.21、9問）",
+  "summary": "12月29日承認済み問題データ更新（v0.21、10問）",
   "baseline": {
     "commit": "542578d632ed974a61b83a80962863c06a37b041",
     "files": [
@@ -23,19 +23,19 @@
     ]
   },
   "candidate": {
-    "path": "releases/20261229-approved1229",
+    "path": "releases/20261229-approved1229-2",
     "files": [
       {
         "name": "index.html",
-        "bytes": 142870,
-        "sha256": "646b23b553bbc9c88b404a06bc053d474602dfce3b225177b973adb82bd3a307",
-        "gitBlob": "cc68ba82f2c70c2f3ab9d0d053e9a23b62cd352f"
+        "bytes": 151291,
+        "sha256": "fca324616dd4b9c54912118d09ef8d1cfd57e29c0cfa962b1aa311b57faf4975",
+        "gitBlob": "3dd4aeb9d1068eaddf08f7265b22ca859e0b037c"
       },
       {
         "name": "problems.json",
-        "bytes": 105731,
-        "sha256": "cad1045f438f1c9fb67f17a925e6567183d2e76c10b73bc075229bf3e2d01406",
-        "gitBlob": "e1659d3ba6e1c9b5d78d248c18fcaea2e0e89079"
+        "bytes": 114088,
+        "sha256": "4cf8229934c1ed9d5c023e722b71200b8b0a3a6e446216736d63b9b2b03d022f",
+        "gitBlob": "5046778c8c5d804f67db3f24c6ed5925bb8e5fc4"
       }
     ]
   },
