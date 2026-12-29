@@ -70,6 +70,15 @@
       "kind": "candidate",
       "recordedOn": "2026-12-29",
       "manifestSha256": "fd7f46241cbac57bb68caec6bf0e4a3853f6057054259197f2933ce84f63dc19"
+    },
+    {
+      "releaseId": "20261229-v0244-figure-dialog",
+      "kind": "promoted",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "fd7f46241cbac57bb68caec6bf0e4a3853f6057054259197f2933ce84f63dc19",
+      "productionCommit": "a81efb1af436c47ea54c4a9c90a16a35f4ea4dee",
+      "previousProductionCommit": "97aedf9b0ffa43316e2d4e695903053f24c0bae1",
+      "promotedOn": "2026-12-29"
     }
   ]
 }
