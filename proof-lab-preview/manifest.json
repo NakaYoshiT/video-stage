@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "releaseId": "20261228-studio-0196-revised",
-  "studioVersion": "0.19.6",
-  "appVersion": "0.10",
-  "preparedOn": "2026-12-28",
-  "summary": "Studio v0.19.6の承認済み9問の修正・掲載順変更を反映した公開前確認版。",
+  "releaseId": "20261229-v021-figure-links",
+  "studioVersion": "0.21",
+  "appVersion": "0.21",
+  "preparedOn": "2026-12-29",
+  "summary": "修正済み9問を維持し、図形と証明の双方向連動・採点後の解禁・ヒント連動を追加した教員確認版。自動候補は教員確認対象。",
   "baseline": {
-    "commit": "219777e2248077ab82a59c813d6dc7cc48165635",
+    "commit": "542578d632ed974a61b83a80962863c06a37b041",
     "files": [
       {
         "name": "index.html",
@@ -23,19 +23,19 @@
     ]
   },
   "candidate": {
-    "path": "releases/20261228-studio-0196-revised",
+    "path": "releases/20261229-v021-figure-links",
     "files": [
       {
         "name": "index.html",
-        "bytes": 82609,
-        "sha256": "e330b96e48f1edb9850a194f3cbebc899533c295ae3b4b2197fd2dd9ecf448e7",
-        "gitBlob": "8378ffc18291418bae62bf7abf20039e1179837b"
+        "bytes": 143683,
+        "sha256": "012f9df0c09358a3375821aacee94144c7ca0a97aac69c38580e392c3ace8967",
+        "gitBlob": "8913372945b74f2850657a9eae07757eee6e8c4f"
       },
       {
         "name": "problems.json",
-        "bytes": 51538,
-        "sha256": "58d1fc971d206469ee8bbffbba093af1a1b9597ac1a4a0a2dc2dd098f919d5a3",
-        "gitBlob": "b624836c29a633e2cfc400413e34ca2efcfad374"
+        "bytes": 105520,
+        "sha256": "a089f3b056f7c36ab1fc5b597ac0bc72651712d9fd2c445c339d1573117f877e",
+        "gitBlob": "8b7982424c20f3f4150c4095f8b095692909001b"
       }
     ]
   },
@@ -63,6 +63,10 @@
     {
       "id": "regression",
       "label": "既存問題や授業で使う操作に問題がない"
+    },
+    {
+      "id": "linkage",
+      "label": "未採点・誤答は強調されず、正答後・ヒント・図から探す機能が正常"
     }
   ]
 }

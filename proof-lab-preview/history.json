@@ -13,6 +13,12 @@
       "kind": "candidate",
       "recordedOn": "2026-12-28",
       "manifestSha256": "a0ae5fe586681447e99a1f34316780f476e95e69299ab45a5864dcabb12baa53"
+    },
+    {
+      "releaseId": "20261229-v021-figure-links",
+      "kind": "candidate",
+      "recordedOn": "2026-12-29",
+      "manifestSha256": "8d135b0df81867a0dd3bbf7d2187db7657af024bb3f8f25fc2f2822ecd6eadbe"
     }
   ]
 }
